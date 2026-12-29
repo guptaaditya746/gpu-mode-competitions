@@ -1,0 +1,5 @@
+# Replication design
+
+Freeze 48 rectangular linear layers in scripts/dispatch.py. Evaluate each with five different random inputs and randomized shape order. Include narrow, ragged and one-row matrices. Use exactly the paired BF16 CUDA event harness from the pilot. Compare dispatch with bias to linear followed by addition. Keep every failure visible. Count how often the bias call wins all five passes. Report the geometric mean across per-shape median speed ratios, slowest shape and peak absolute deviation from the FP32 reference. A universal recommendation requires correctness and five wins at every shape.
+
+The local cost estimate includes launch gaps visible to CUDA events. Warm caches, the allocator, backend choices and the MIG profile can change results on another system. Scripts do not inspect other workloads. Run in a local stage with one visible slice using `python scripts/dispatch.py`. Keep runs/dispatch on private scratch. Clear a state directory only after verifying its aggregate transfer.
