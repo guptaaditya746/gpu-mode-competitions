@@ -1,0 +1,735 @@
+{
+  "torch": "2.4.0+cu124",
+  "hardware": "NVIDIA A100-SXM4-40GB MIG 3g.20gb",
+  "kernels": [
+    "ampere_bf16_s16816gemm_bf16_128x128_ldg8_f2f_stages_32x5_tn",
+    "ampere_bf16_s16816gemm_bf16_128x128_ldg8_relu_f2f_stages_32x5_tn",
+    "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x3_tn",
+    "ampere_bf16_s16816gemm_bf16_128x64_ldg8_f2f_stages_64x4_tn",
+    "ampere_bf16_s16816gemm_bf16_128x64_ldg8_relu_f2f_stages_32x6_tn",
+    "ampere_bf16_s16816gemm_bf16_128x64_ldg8_relu_f2f_stages_64x3_tn",
+    "ampere_bf16_s16816gemm_bf16_128x64_ldg8_relu_f2f_stages_64x4_tn",
+    "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x5_tn",
+    "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f_stages_64x6_tn",
+    "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_relu_f2f_stages_64x5_tn",
+    "ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_relu_f2f_stages_64x6_tn",
+    "std::enable_if<!(false), void>::type internal::gemvx::kernel<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, false, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>)",
+    "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::BFloat16> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<c10::BFloat16> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<c10::BFloat16> const&)::{lambda(int)#1})",
+    "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, at::detail::Array<char*, 3>)",
+    "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, true, false, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*)",
+    "void cublasLt::splitKreduce_kernel<32, 16, int, __nv_bfloat16, __nv_bfloat16, float, __nv_bfloat16, true, true, false>(cublasLt::cublasSplitKParams<float>, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, void*, long, float*, int*)",
+    "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, true, false, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*)",
+    "void cublasLt::splitKreduce_kernel<32, 16, int, float, __nv_bfloat16, float, __nv_bfloat16, true, true, false>(cublasLt::cublasSplitKParams<float>, float const*, __nv_bfloat16 const*, __nv_bfloat16*, float const*, float const*, __nv_bfloat16 const*, float const*, __nv_bfloat16*, void*, long, float*, int*)",
+    "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x256_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x256_tn_align1::Params)",
+    "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_128x64_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_128x64_tn_align1::Params)",
+    "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_256x128_tn_align1::Params)",
+    "void cutlass::Kernel2<cutlass_75_tensorop_bf16_s1688gemm_bf16_64x64_tn_align1>(cutlass_75_tensorop_bf16_s1688gemm_bf16_64x64_tn_align1::Params)",
+    "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_128x64_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_128x64_tn_align1::Params)",
+    "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_tn_align1>(cutlass_75_tensorop_s1688gemm_bf16_64x64_tn_align1::Params)",
+    "void cutlass::Kernel2<cutlass_75_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align1>(cutlass_75_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align1::Params)",
+    "void cutlass::Kernel2<cutlass_75_wmma_tensorop_s161616gemm_bf16_32x32_32x1_tn_align1>(cutlass_75_wmma_tensorop_s161616gemm_bf16_32x32_32x1_tn_align1::Params)",
+    "void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8>(cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_64x64_64x6_tn_align8::Params)",
+    "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8::Params)",
+    "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x2_tn_align8::Params)",
+    "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x1_tn_align8::Params)",
+    "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_128x2_tn_align8::Params)",
+    "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_32x1_tn_align8::Params)",
+    "void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8>(cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_32x32_64x1_tn_align8::Params)",
+    "void gemmSN_TN_kernel<float, 128, 16, 2, 4, 8, 9, false, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16> >(cublasGemmSmallNParams<cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>)",
+    "void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, false, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>, float, float)",
+    "void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, float, 128, 16, 4, 4, false, true, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float> >(cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16 const>, cublasGemvTensorStridedBatched<__nv_bfloat16>, float>, float, float)"
+  ],
+  "rows": [
+    {
+      "shape": [
+        1,
+        128,
+        512
+      ],
+      "separate": [
+        11,
+        13
+      ],
+      "bias": [
+        11
+      ]
+    },
+    {
+      "shape": [
+        1,
+        512,
+        128
+      ],
+      "separate": [
+        11,
+        13
+      ],
+      "bias": [
+        11
+      ]
+    },
+    {
+      "shape": [
+        1,
+        768,
+        768
+      ],
+      "separate": [
+        11,
+        13
+      ],
+      "bias": [
+        11
+      ]
+    },
+    {
+      "shape": [
+        1,
+        1024,
+        4096
+      ],
+      "separate": [
+        7,
+        13
+      ],
+      "bias": [
+        9
+      ]
+    },
+    {
+      "shape": [
+        1,
+        511,
+        1025
+      ],
+      "separate": [
+        34,
+        13
+      ],
+      "bias": [
+        35
+      ]
+    },
+    {
+      "shape": [
+        1,
+        769,
+        255
+      ],
+      "separate": [
+        34,
+        13
+      ],
+      "bias": [
+        11
+      ]
+    },
+    {
+      "shape": [
+        7,
+        128,
+        512
+      ],
+      "separate": [
+        30,
+        12
+      ],
+      "bias": [
+        30
+      ]
+    },
+    {
+      "shape": [
+        7,
+        512,
+        128
+      ],
+      "separate": [
+        30,
+        12
+      ],
+      "bias": [
+        7,
+        15
+      ]
+    },
+    {
+      "shape": [
+        7,
+        768,
+        768
+      ],
+      "separate": [
+        30,
+        12
+      ],
+      "bias": [
+        30
+      ]
+    },
+    {
+      "shape": [
+        7,
+        1024,
+        4096
+      ],
+      "separate": [
+        7,
+        12
+      ],
+      "bias": [
+        28
+      ]
+    },
+    {
+      "shape": [
+        7,
+        511,
+        1025
+      ],
+      "separate": [
+        22,
+        16,
+        12
+      ],
+      "bias": [
+        33
+      ]
+    },
+    {
+      "shape": [
+        7,
+        769,
+        255
+      ],
+      "separate": [
+        24,
+        12
+      ],
+      "bias": [
+        25,
+        17
+      ]
+    },
+    {
+      "shape": [
+        32,
+        128,
+        512
+      ],
+      "separate": [
+        29,
+        12
+      ],
+      "bias": [
+        29
+      ]
+    },
+    {
+      "shape": [
+        32,
+        512,
+        128
+      ],
+      "separate": [
+        27,
+        12
+      ],
+      "bias": [
+        26
+      ]
+    },
+    {
+      "shape": [
+        32,
+        768,
+        768
+      ],
+      "separate": [
+        8,
+        12
+      ],
+      "bias": [
+        10
+      ]
+    },
+    {
+      "shape": [
+        32,
+        1024,
+        4096
+      ],
+      "separate": [
+        7,
+        12
+      ],
+      "bias": [
+        9
+      ]
+    },
+    {
+      "shape": [
+        32,
+        511,
+        1025
+      ],
+      "separate": [
+        23,
+        16,
+        12
+      ],
+      "bias": [
+        19,
+        15
+      ]
+    },
+    {
+      "shape": [
+        32,
+        769,
+        255
+      ],
+      "separate": [
+        24,
+        14,
+        12
+      ],
+      "bias": [
+        25,
+        17
+      ]
+    },
+    {
+      "shape": [
+        63,
+        128,
+        512
+      ],
+      "separate": [
+        29,
+        12
+      ],
+      "bias": [
+        29
+      ]
+    },
+    {
+      "shape": [
+        63,
+        512,
+        128
+      ],
+      "separate": [
+        27,
+        12
+      ],
+      "bias": [
+        9
+      ]
+    },
+    {
+      "shape": [
+        63,
+        768,
+        768
+      ],
+      "separate": [
+        8,
+        12
+      ],
+      "bias": [
+        10
+      ]
+    },
+    {
+      "shape": [
+        63,
+        1024,
+        4096
+      ],
+      "separate": [
+        3,
+        12
+      ],
+      "bias": [
+        6
+      ]
+    },
+    {
+      "shape": [
+        63,
+        511,
+        1025
+      ],
+      "separate": [
+        21,
+        14,
+        12
+      ],
+      "bias": [
+        21,
+        15
+      ]
+    },
+    {
+      "shape": [
+        63,
+        769,
+        255
+      ],
+      "separate": [
+        24,
+        14,
+        12
+      ],
+      "bias": [
+        21,
+        15
+      ]
+    },
+    {
+      "shape": [
+        128,
+        128,
+        512
+      ],
+      "separate": [
+        29,
+        12
+      ],
+      "bias": [
+        29
+      ]
+    },
+    {
+      "shape": [
+        128,
+        512,
+        128
+      ],
+      "separate": [
+        27,
+        12
+      ],
+      "bias": [
+        9
+      ]
+    },
+    {
+      "shape": [
+        128,
+        768,
+        768
+      ],
+      "separate": [
+        8,
+        12
+      ],
+      "bias": [
+        10
+      ]
+    },
+    {
+      "shape": [
+        128,
+        1024,
+        4096
+      ],
+      "separate": [
+        2,
+        12
+      ],
+      "bias": [
+        5
+      ]
+    },
+    {
+      "shape": [
+        128,
+        511,
+        1025
+      ],
+      "separate": [
+        19,
+        14,
+        12
+      ],
+      "bias": [
+        21
+      ]
+    },
+    {
+      "shape": [
+        128,
+        769,
+        255
+      ],
+      "separate": [
+        23,
+        16,
+        12
+      ],
+      "bias": [
+        21,
+        15
+      ]
+    },
+    {
+      "shape": [
+        255,
+        128,
+        512
+      ],
+      "separate": [
+        7,
+        12
+      ],
+      "bias": [
+        32
+      ]
+    },
+    {
+      "shape": [
+        255,
+        512,
+        128
+      ],
+      "separate": [
+        8,
+        12
+      ],
+      "bias": [
+        10
+      ]
+    },
+    {
+      "shape": [
+        255,
+        768,
+        768
+      ],
+      "separate": [
+        7,
+        12
+      ],
+      "bias": [
+        9
+      ]
+    },
+    {
+      "shape": [
+        255,
+        1024,
+        4096
+      ],
+      "separate": [
+        2,
+        12
+      ],
+      "bias": [
+        1
+      ]
+    },
+    {
+      "shape": [
+        255,
+        511,
+        1025
+      ],
+      "separate": [
+        21,
+        12
+      ],
+      "bias": [
+        21
+      ]
+    },
+    {
+      "shape": [
+        255,
+        769,
+        255
+      ],
+      "separate": [
+        19,
+        14,
+        12
+      ],
+      "bias": [
+        21,
+        15
+      ]
+    },
+    {
+      "shape": [
+        512,
+        128,
+        512
+      ],
+      "separate": [
+        32,
+        12
+      ],
+      "bias": [
+        31
+      ]
+    },
+    {
+      "shape": [
+        512,
+        512,
+        128
+      ],
+      "separate": [
+        8,
+        12
+      ],
+      "bias": [
+        10
+      ]
+    },
+    {
+      "shape": [
+        512,
+        768,
+        768
+      ],
+      "separate": [
+        2,
+        12
+      ],
+      "bias": [
+        5
+      ]
+    },
+    {
+      "shape": [
+        512,
+        1024,
+        4096
+      ],
+      "separate": [
+        0,
+        12
+      ],
+      "bias": [
+        1
+      ]
+    },
+    {
+      "shape": [
+        512,
+        511,
+        1025
+      ],
+      "separate": [
+        19,
+        12
+      ],
+      "bias": [
+        21
+      ]
+    },
+    {
+      "shape": [
+        512,
+        769,
+        255
+      ],
+      "separate": [
+        19,
+        14,
+        12
+      ],
+      "bias": [
+        21,
+        15
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        128,
+        512
+      ],
+      "separate": [
+        2,
+        12
+      ],
+      "bias": [
+        4
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        512,
+        128
+      ],
+      "separate": [
+        7,
+        12
+      ],
+      "bias": [
+        10
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        768,
+        768
+      ],
+      "separate": [
+        2,
+        12
+      ],
+      "bias": [
+        5
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        1024,
+        4096
+      ],
+      "separate": [
+        0,
+        12
+      ],
+      "bias": [
+        1
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        511,
+        1025
+      ],
+      "separate": [
+        20,
+        12
+      ],
+      "bias": [
+        20
+      ]
+    },
+    {
+      "shape": [
+        1024,
+        769,
+        255
+      ],
+      "separate": [
+        18,
+        14,
+        12
+      ],
+      "bias": [
+        21
+      ]
+    }
+  ]
+}

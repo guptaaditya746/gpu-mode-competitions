@@ -4,11 +4,23 @@
 
 **Question.** Which GPU speed-ups still hold when you check the answer is correct and time it fairly?
 
-**Answer so far.** One pilot so far. Asking PyTorch to add the bias inside the matrix multiply, `linear(x, w, b)`, instead of in a second step, `linear(x, w) + b`, was faster on all 6 shapes: **1.41x on average** (geometric mean), from 1.09x to 1.64x. It was also closer to the full-precision answer on every shape, probably because the result is rounded to BF16 once instead of twice.
+**Putting the bias inside the linear call was faster on 46 of 48 shapes across all five processes.** The geometric mean speedup was **1.476×**. Both exceptions had 769 input features and 255 outputs. For 1,024 rows, adding the bias separately took about **41.25 µs** versus **48.78 µs** inside the call, despite launching three kernels instead of one.
+
+[Shape timings and profiler counts](results/dispatch.md) · [Study design](docs/dispatch.md) · [Kernel events](results/launches.json)
+
+One shape also appeared in the six-shape pilot. On the other 47 shapes the bias call won every pass for 45, with a 1.479× geometric mean. Both implementations passed the FP32 reference checks over all 240 inputs.
+
+## Where the bias call loses
+
+Both slowdowns repeated in all three follow-up rounds. With 1,024 rows and 769 input features, moving from 255 to 256 outputs changed the ratio from 0.849× to 0.833×. At 768 inputs and 256 outputs the ratio rose to 1.617×. A one-column change can matter, and its direction depends on the other dimensions.
+
+Across the [32 nearby shapes](results/neighbors.md), the separate addition had a lower median time in 18 cases. It won all three rounds at 17. This panel deliberately concentrates on the two losses, so use the original 48 shapes to estimate the main effect. Changing dimensions alters the amount of work. A padding strategy still needs end-to-end measurements including the cost of copying and cropping.
+
+### Earlier six-shape pilot
 
 ![Median time per call for both ways of adding the bias](docs/figures/bias.png)
 
-> **Read this first.** This is a local PyTorch timing on one A100 MIG slice (3g.20gb), not a GPU MODE submission. No competition harness or official checker ran. Six shapes is a pilot. A 48-shape repeat is written ([design](docs/dispatch.md), `scripts/dispatch.py`) but has not run yet.
+> **Read this first.** This is a local PyTorch timing on one A100 MIG slice (3g.20gb), not a GPU MODE submission. No competition harness or official checker ran. Results depend on PyTorch 2.4.0, CUDA 12.4, the MIG profile and these exact layouts.
 
 ## How the timing works
 
@@ -38,13 +50,13 @@ Intervals resample the 51 rounds within one process, so they show timing noise o
 
 ## What this teaches
 
-- **Extra passes cost time.** A separate `+ b` likely means a second kernel launch and another pass over the output. A profiler has not confirmed this yet. The ragged 257 x 769 x 1025 shape, whose sizes are not multiples of 8, gained least.
+- **Check kernel launches and latency together.** The bias call launched fewer kernels on 46 shapes. The two slowdowns both belonged to this group.
 - **Time fairly.** Warm up, pair the runs, shuffle the order, report a median with an interval, and check correctness before speed.
-- **Rounding adds up.** Two BF16 roundings lose more accuracy than one.
+- **Check numerical error.** Each implementation was compared directly to an FP32 reference. The largest absolute deviation was 0.05267 across both implementations.
 
 ## Open work
 
-- Run the 48-shape repeat with held-out shapes, and count kernel launches with a profiler.
+- Replicate the two slowdowns on another GPU profile and library version before adding a shape-specific rule.
 - Pick an upstream problem and pass the official checker before any kernel tuning ([run plan](docs/PLAN.md)).
 
 ## Try it
