@@ -1,6 +1,6 @@
 """Blocked replication of the bias microbenchmark, conditional on the visible slice."""
 from pathlib import Path
-import math
+import argparse
 import random
 import statistics as stat
 import json
@@ -16,7 +16,7 @@ def draw():
             for k,n in ((128,512),(512,128),(768,768),(1024,4096),(511,1025),(769,255))]
 
 
-def replay(root):
+def replay(root, passes=5):
     root.mkdir(exist_ok=True,parents=True)
     identity=sha256(Path(__file__).read_bytes()+Path(__file__).with_name("epilogue.py").read_bytes()).hexdigest()
     device=torch.cuda.get_device_properties(0)
@@ -25,7 +25,7 @@ def replay(root):
     torch.backends.cuda.matmul.allow_tf32=False
     config=dict(hardware=device.name,torch=str(torch.__version__),identity=identity)
     runs=[]
-    for seed in range(5):
+    for seed in range(passes):
         path=root/f"pass-{seed}.json"
         shapes=draw()
         random.Random(seed).shuffle(shapes)
@@ -45,6 +45,8 @@ def replay(root):
             path.with_suffix(".tmp").replace(path)
         runs.append({tuple(item['shape']):item for item in items})
         print("finished pass",seed,flush=True)
+    if passes < 5:
+        return
     table=[]
     for shape in draw():
         speeds=[sample[shape]['speedup'] for sample in runs]
@@ -56,5 +58,11 @@ def replay(root):
 
 
 if __name__=="__main__":
-    report=replay(Path("runs/dispatch"))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--passes", type=int, choices=range(1, 6), default=5,
+                        help="Stop after this many complete passes. Reuse earlier passes.")
+    options = parser.parse_args()
+    report = replay(Path("runs/dispatch"), options.passes)
+    if report is None:
+        raise SystemExit(0)
     Path("results/dispatch.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n")
