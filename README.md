@@ -1,5 +1,7 @@
 # GPU MODE competitions
 
+**Interview prep:** [60-second pitch, questions, bugs to find and CV bullets](docs/interview.md)
+
 [Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
 
 **Question.** Which GPU speed-ups still hold when you check the answer is correct and time it fairly?
