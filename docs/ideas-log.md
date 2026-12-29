@@ -83,11 +83,15 @@ So far we timed two PyTorch calls on an A100 MIG slice. We have not run any comp
 
 ## Tried: worked
 
-No benchmark runs yet. Record the idea, score change, uncertainty and run link here.
+| Idea | Result | Evidence |
+|---|---|---|
+| Pass the bias into the linear call instead of adding it afterwards (a PyTorch-level version of idea 2, fusion) | Faster on 46 of 48 shapes in all 5 processes, geometric mean 1.476×; all 240 FP32 checks passed. Local timing on an A100 MIG slice, not an official checker | [dispatch.md](../results/dispatch.md) |
 
 ## Tried: did not work (and why)
 
-No failed experiments recorded. Include failures and inconclusive comparisons with the evidence and next decision.
+| Idea | Result | Why |
+|---|---|---|
+| One universal rule: "fewer kernel launches is faster" (a step towards idea 3, dispatch policy) | Rejected. The bias call launched fewer kernels at 46 shapes but lost at 2 of them in every pass (0.846× and 0.973×) | The backend picks different kernels by shape; launch count does not predict time ([launches.json](../results/launches.json), [neighbors.md](../results/neighbors.md)) |
 
 ## Bias epilogue dispatch
 

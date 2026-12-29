@@ -58,6 +58,7 @@ Intervals resample the 51 rounds within one process, so they show timing noise o
 
 ## Open work
 
+- **Question for the owner:** the official problems and checker live in `gpu-mode/reference-kernels`, whose licence adds a "Researcher Reciprocity" restriction for using the material to train or evaluate AI systems. Writing kernels and timing them locally is probably fine, but an AI assistant helps write this repo. Do you agree to use it, before the official-checker step starts?
 - Replicate the two slowdowns on another GPU profile and library version before adding a shape-specific rule.
 - Pick an upstream problem and pass the official checker before any kernel tuning ([run plan](docs/PLAN.md)).
 
