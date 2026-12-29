@@ -3,8 +3,11 @@ import json
 import statistics
 from pathlib import Path
 
+from gpu import same_gpu
+
 
 def summarize(report, trace, pilot, passes=None):
+    same_gpu([trace, report["config"]])
     for key in ("hardware", "torch"):
         if trace[key] != report["config"][key]:
             raise ValueError("unmatched environment")

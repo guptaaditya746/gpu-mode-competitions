@@ -19,11 +19,9 @@ def draw():
 def replay(root, passes=5):
     root.mkdir(exist_ok=True,parents=True)
     identity=sha256(Path(__file__).read_bytes()+Path(__file__).with_name("epilogue.py").read_bytes()).hexdigest()
-    device=torch.cuda.get_device_properties(0)
-    if torch.cuda.device_count()!=1 or device.total_memory>=22*1024**3:
-        raise ValueError("unexpected device")
+    gpu=one_gpu()
     torch.backends.cuda.matmul.allow_tf32=False
-    config=dict(hardware=device.name,torch=str(torch.__version__),identity=identity)
+    config=dict(hardware=gpu["name"],gpu=gpu,torch=str(torch.__version__),identity=identity)
     runs=[]
     for seed in range(passes):
         path=root/f"pass-{seed}.json"

@@ -49,11 +49,12 @@ def compare(m, k, n, seed):
 
 
 if __name__ == "__main__":
-    assert torch.cuda.device_count() == 1
+    from gpu import one_gpu
+    gpu = one_gpu()
     torch.backends.cuda.matmul.allow_tf32 = False
     shapes = [(32,768,3072), (128,1024,4096), (257,769,1025), (1024,1024,1024),
               (2048,512,2048), (4096,128,256)]
-    out = dict(device=torch.cuda.get_device_name(), torch=str(torch.__version__), rows=[])
+    out = dict(device=gpu["name"], gpu=gpu, torch=str(torch.__version__), rows=[])
     path = Path("results/bias.json")
     for seed, dims in enumerate(shapes):
         out["rows"].append(compare(*dims, seed))

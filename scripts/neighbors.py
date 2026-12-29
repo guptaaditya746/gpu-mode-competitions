@@ -5,6 +5,7 @@ import random
 import statistics
 
 from epilogue import compare
+from gpu import one_gpu
 import torch
 
 
@@ -15,8 +16,7 @@ def panel():
 
 
 def run():
-    if torch.cuda.device_count() != 1 or torch.cuda.get_device_properties(0).total_memory >= 22*1024**3:
-        raise RuntimeError("expected one slice")
+    gpu = one_gpu()
     torch.backends.cuda.matmul.allow_tf32 = False
     rows = {shape: [] for shape in panel()}
     for trial in range(3):
@@ -30,7 +30,7 @@ def run():
         ratios = [v["speedup"] for v in values]
         table.append(dict(shape=list(shape), ratios=ratios, median=statistics.median(ratios),
                           max_abs=max(max(v["max_abs"]) for v in values)))
-    return dict(hardware=torch.cuda.get_device_name(), torch=str(torch.__version__), rows=table)
+    return dict(hardware=gpu["name"], gpu=gpu, torch=str(torch.__version__), rows=table)
 
 
 if __name__ == "__main__":

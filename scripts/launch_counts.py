@@ -7,6 +7,7 @@ from torch.nn.functional import linear
 from torch.profiler import profile, ProfilerActivity
 
 from dispatch import draw
+from gpu import one_gpu
 
 
 def observe(fn):
@@ -25,8 +26,7 @@ def observe(fn):
 
 
 def collect():
-    if torch.cuda.device_count() != 1 or torch.cuda.get_device_properties(0).total_memory >= 22 * 1024**3:
-        raise RuntimeError("expected one 20 GB slice")
+    gpu = one_gpu()
     if ProfilerActivity.CUDA not in torch.profiler.supported_activities():
         raise RuntimeError("CUDA tracing unavailable")
     torch.manual_seed(29)
@@ -43,7 +43,7 @@ def collect():
     for row in rows:
         for arm in ("bias", "separate"):
             row[arm] = [names.index(name) for name in row[arm]]
-    return dict(torch=str(torch.__version__), hardware=torch.cuda.get_device_name(),
+    return dict(torch=str(torch.__version__), hardware=gpu["name"], gpu=gpu,
                 kernels=names, rows=rows)
 
 
