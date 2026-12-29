@@ -1,5 +1,7 @@
 # GPU MODE Competitions
 
+[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+
 **Which kernel optimisations survive a fair correctness and timing comparison?**
 
 This is a workspace for multiple competitions. Matrix multiplication is the first local exercise. The CPU demo checks a candidate output against a reference and compares median timings using synthetic measurements.

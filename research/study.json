@@ -1,0 +1,15 @@
+{
+  "project": "gpu-mode-competitions",
+  "title": "Tiled matrix multiplication",
+  "parameter": "tile width",
+  "grid": [
+    32,
+    64,
+    128
+  ],
+  "metric": "median execution time in microseconds",
+  "direction": "min",
+  "group": "shape family",
+  "baseline": "pinned reference kernel",
+  "candidate": "tiled kernel"
+}
