@@ -60,7 +60,7 @@ Intervals resample the 51 rounds within one process, so they show timing noise o
 
 ## Official leaderboard submissions (30 Dec 2026)
 
-Five of our kernels were submitted to the GPU MODE PMPP v3 leaderboards on the **A100** runner. All passed every official check. Times are the server's ranked-case means, two leaderboard runs each ([results/leaderboard_submissions.json](results/leaderboard_submissions.json)):
+Seven of our kernels were submitted to the GPU MODE PMPP v3 leaderboards on the **A100** runner. All passed every official check. Times are the server's ranked-case means, two leaderboard runs each ([results/leaderboard_submissions.json](results/leaderboard_submissions.json)):
 
 | Problem | Official time (µs) |
 |---|---|
@@ -69,13 +69,14 @@ Five of our kernels were submitted to the GPU MODE PMPP v3 leaderboards on the *
 | histogram_v3 | 93.2 / 92.3 |
 | vectorsum_v3 | 141.7 / 141.4 |
 | conv2d_v3 | 114,258 / 113,814 |
+| grayscale_v3 | 2,440.2 / 2,432.3 |
+| prefixsum_v3 | 1,832.5 / 1,833.2 |
 
 Our rank against other entries is not recorded here.
 
 ## Open work
 
 - Replicate the two slowdowns on another GPU profile and library version before adding a shape-specific rule.
-- **Next session (owner approved):** run the ranked (largest) cases of grayscale and prefixsum on a free GPU with more than 10 GB per process.
 - **Next session (owner approved):** write a sort submission (the 8th PMPP v3 problem) and check it with the official runner.
 
 ## Try it

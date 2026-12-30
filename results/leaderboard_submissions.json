@@ -52,6 +52,26 @@
     0.11425779247283936,
     0.11381414318084716
    ]
+  },
+  "grayscale_v3": {
+   "file": "submissions/grayscale.py",
+   "submission_id": 997652,
+   "runs_passed": 6,
+   "runs_failed": 0,
+   "leaderboard_scores_s": [
+    0.0024401919841766356,
+    0.0024323412577311196
+   ]
+  },
+  "prefixsum_v3": {
+   "file": "submissions/prefixsum.py",
+   "submission_id": 997653,
+   "runs_passed": 6,
+   "runs_failed": 0,
+   "leaderboard_scores_s": [
+    0.0018324599002682886,
+    0.0018331955122947692
+   ]
   }
  }
 }
