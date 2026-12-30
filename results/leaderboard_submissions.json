@@ -1,0 +1,57 @@
+{
+ "what": "Official GPU MODE leaderboard submissions, PMPP v3, A100 runner, mode leaderboard. Score = server-reported time in seconds for the ranked case (lower is better); two leaderboard runs per submission.",
+ "date": "2026-12-30",
+ "reference_kernels_commit": "568be80b99759805278a20121596e3d4fb6fd48b",
+ "submissions": {
+  "vectoradd_v3": {
+   "file": "submissions/vectoradd.py",
+   "submission_id": 997620,
+   "runs_passed": 6,
+   "runs_failed": 0,
+   "leaderboard_scores_s": [
+    0.0009506133198738098,
+    0.0009497600048780442
+   ]
+  },
+  "matmul_v3": {
+   "file": "submissions/matmul.py",
+   "submission_id": 997621,
+   "runs_passed": 6,
+   "runs_failed": 0,
+   "leaderboard_scores_s": [
+    0.0006458026568094889,
+    0.0006365866859753927
+   ]
+  },
+  "histogram_v3": {
+   "file": "submissions/histogram.py",
+   "submission_id": 997622,
+   "runs_passed": 6,
+   "runs_failed": 0,
+   "leaderboard_scores_s": [
+    9.318400174379349e-05,
+    9.232168566239508e-05
+   ]
+  },
+  "vectorsum_v3": {
+   "file": "submissions/vectorsum.py",
+   "submission_id": 997623,
+   "runs_passed": 6,
+   "runs_failed": 0,
+   "leaderboard_scores_s": [
+    0.00014167535497296242,
+    0.00014143488109111786
+   ]
+  },
+  "conv2d_v3": {
+   "file": "submissions/conv2d.py",
+   "submission_id": 997624,
+   "runs_passed": 6,
+   "runs_failed": 0,
+   "leaderboard_scores_s": [
+    0.11425779247283936,
+    0.11381414318084716
+   ]
+  }
+ }
+}

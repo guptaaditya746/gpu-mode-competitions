@@ -58,6 +58,20 @@ Intervals resample the 51 rounds within one process, so they show timing noise o
 - **Time fairly.** Warm up, pair the runs, shuffle the order, report a median with an interval, and check correctness before speed.
 - **Check numerical error.** Each implementation was compared directly to an FP32 reference. The largest absolute deviation was 0.05267 across both implementations.
 
+## Official leaderboard submissions (30 Dec 2026)
+
+Five of our kernels were submitted to the GPU MODE PMPP v3 leaderboards on the **A100** runner. All passed every official check. Times are the server's ranked-case means, two leaderboard runs each ([results/leaderboard_submissions.json](results/leaderboard_submissions.json)):
+
+| Problem | Official time (µs) |
+|---|---|
+| vectoradd_v3 | 950.6 / 949.8 |
+| matmul_v3 | 645.8 / 636.6 |
+| histogram_v3 | 93.2 / 92.3 |
+| vectorsum_v3 | 141.7 / 141.4 |
+| conv2d_v3 | 114,258 / 113,814 |
+
+Our rank against other entries is not recorded here.
+
 ## Open work
 
 - Replicate the two slowdowns on another GPU profile and library version before adding a shape-specific rule.
