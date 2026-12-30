@@ -72,6 +72,17 @@
     0.0018324599002682886,
     0.0018331955122947692
    ]
+  },
+  "sort_v3": {
+   "file": "submissions/sort.py",
+   "submission_id": 997659,
+   "runs_passed": 6,
+   "runs_failed": 0,
+   "leaderboard_scores_s": [
+    0.004267007986704509,
+    0.004259498596191407
+   ],
+   "note": "Not timed locally: this node has no CUDA compiler for load_inline. Passed the server's test mode first, then the ranked submission."
   }
  }
 }

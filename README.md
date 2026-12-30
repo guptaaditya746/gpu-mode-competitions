@@ -60,7 +60,7 @@ Intervals resample the 51 rounds within one process, so they show timing noise o
 
 ## Official leaderboard submissions (30 Dec 2026)
 
-Seven of our kernels were submitted to the GPU MODE PMPP v3 leaderboards on the **A100** runner. All passed every official check. Times are the server's ranked-case means, two leaderboard runs each ([results/leaderboard_submissions.json](results/leaderboard_submissions.json)):
+All eight of our kernels were submitted to the GPU MODE PMPP v3 leaderboards on the **A100** runner. All passed every official check. Times are the server's ranked-case means, two leaderboard runs each ([results/leaderboard_submissions.json](results/leaderboard_submissions.json)):
 
 | Problem | Official time (µs) |
 |---|---|
@@ -71,15 +71,15 @@ Seven of our kernels were submitted to the GPU MODE PMPP v3 leaderboards on the 
 | conv2d_v3 | 114,258 / 113,814 |
 | grayscale_v3 | 2,440.2 / 2,432.3 |
 | prefixsum_v3 | 1,832.5 / 1,833.2 |
+| sort_v3 | 4,267.0 / 4,259.5 |
 
-Our rank against other entries is not recorded here.
+Our rank against other entries is not recorded here. Sort uses CUB's keys-only radix sort through `load_inline`; it was not timed locally (no CUDA compiler on this node), so there is no local comparison with `torch.sort`.
 
 **Rerun on a free GPU (local, not leaderboard numbers):** with no other job on the A100, grayscale's ranked case took 3,118.5 µs for ours against 11,507.4 µs for the official example (geo-mean speed-up 4.12× over all 6 sizes). The 72× from the shared-GPU night was inflated, as suspected. Prefixsum: 2,295.3 against 3,257.6 µs on the ranked case, geo-mean 1.11× over 11 sizes ([results/ranked_free_gpu.json](results/ranked_free_gpu.json)).
 
 ## Open work
 
 - Replicate the two slowdowns on another GPU profile and library version before adding a shape-specific rule.
-- **Next session (owner approved):** write a sort submission (the 8th PMPP v3 problem) and check it with the official runner.
 
 ## Try it
 
