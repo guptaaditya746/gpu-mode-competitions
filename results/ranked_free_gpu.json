@@ -1,0 +1,32 @@
+{
+ "label": "local, A100 40 GB with no other GPU job running, not a leaderboard number",
+ "date": "2026-12-30",
+ "mem_cap_gb": 30,
+ "time_unit": "microseconds",
+ "problems": {
+  "grayscale": {
+   "ranked_case": "size: 16384; seed: 54352",
+   "ours_test": "3/3",
+   "official_test": "3/3",
+   "ranked_mean_us": {
+    "ours": 3118.5021631179316,
+    "official": 11507.424354553223
+   },
+   "geomean_speedup_all_cases": 4.117233948361,
+   "cases_timed": 6,
+   "rounds": 3
+  },
+  "prefixsum": {
+   "ranked_case": "size: 268435456; seed: 91357",
+   "ours_test": "9/9",
+   "official_test": "9/9",
+   "ranked_mean_us": {
+    "ours": 2295.328060785929,
+    "official": 3257.6192378997803
+   },
+   "geomean_speedup_all_cases": 1.1141149187451382,
+   "cases_timed": 11,
+   "rounds": 3
+  }
+ }
+}

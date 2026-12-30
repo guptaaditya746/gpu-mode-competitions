@@ -74,6 +74,8 @@ Seven of our kernels were submitted to the GPU MODE PMPP v3 leaderboards on the 
 
 Our rank against other entries is not recorded here.
 
+**Rerun on a free GPU (local, not leaderboard numbers):** with no other job on the A100, grayscale's ranked case took 3,118.5 µs for ours against 11,507.4 µs for the official example (geo-mean speed-up 4.12× over all 6 sizes). The 72× from the shared-GPU night was inflated, as suspected. Prefixsum: 2,295.3 against 3,257.6 µs on the ranked case, geo-mean 1.11× over 11 sizes ([results/ranked_free_gpu.json](results/ranked_free_gpu.json)).
+
 ## Open work
 
 - Replicate the two slowdowns on another GPU profile and library version before adding a shape-specific rule.

@@ -69,3 +69,8 @@ python scripts/official_harness.py <raw folder> && python scripts/plot_official_
 - The official vectoradd example was rerun without a cap to rule the cap out.
 
 No sort submission was written. Results: [official_harness.json](../results/official_harness.json). Findings: [findings.md](findings.md).
+
+## 30 Dec 2026, 06:05-06:16: ranked cases on a free GPU, then submissions
+
+- grayscale and prefixsum, ours and official, all cases including the ranked one, 30 GB cap, GPU otherwise idle. All tests passed (ours and official). Numbers in `results/ranked_free_gpu.json`.
+- Submitted grayscale_v3 and prefixsum_v3 to the A100 leaderboard (owner approved). Both passed; scores in `results/leaderboard_submissions.json`.
