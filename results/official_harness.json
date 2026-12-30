@@ -1,0 +1,3337 @@
+{
+ "label": "local, shared A100 40 GB, not a leaderboard number",
+ "what": "GPU MODE PMPP v3 problems run through the official eval.py (test, benchmark, leaderboard modes) from reference-kernels, locally. Times are CUDA-event means in microseconds from eval.py. The GPU was shared with other jobs, so only ratios measured side by side mean much.",
+ "gpu": {
+  "name": "NVIDIA A100-SXM4-40GB",
+  "memory_gib": 39.49
+ },
+ "versions": {
+  "torch": "2.8.0+cu128",
+  "triton": "3.4.0",
+  "cuda": "12.8",
+  "python": "3.11.15"
+ },
+ "reference_kernels": {
+  "repo": "https://github.com/gpu-mode/reference-kernels",
+  "commit": "568be80b99759805278a20121596e3d4fb6fd48b",
+  "folder": "problems/pmpp_v3"
+ },
+ "settings": {
+  "gpu_memory_cap_gb_per_process": "4, 5 or 10 GB depending on the run (stored per run as mem_cap_gb); the cap changes only which cases fit, not the arithmetic",
+  "cap_how": "torch.cuda.set_per_process_memory_fraction in a 4-line wrapper that then calls eval.main()",
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8 (needed by the deterministic checker for matmul; our assumption of what the servers set)",
+  "ranking_rule": "kernelbot default ranking_by='last': benchmark and leaderboard modes run only the last benchmark case; the score is its mean time",
+  "leaderboard_seed": "random per run (secrets.randbelow), like the server's secret seed",
+  "timing": "per benchmark case, one `eval.py benchmark` process per timing; official and ours alternate (AB, BA, AB); speedup = median official mean / median our mean"
+ },
+ "wall_minutes": null,
+ "problems": {
+  "vectoradd": {
+   "official_submission": {
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.2,
+     "count": 5,
+     "passed": 5,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 7170.171856880188,
+    "ranked_case": "size: 16384; seed: 54352",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 12.4,
+     "cases": [
+      {
+       "spec": "size: 16384; seed: 54352",
+       "runs": 100.0,
+       "mean": 7170171.856880188,
+       "std": 1059062.779532505,
+       "err": 105906.2779532505,
+       "best": 4075647.8309631348,
+       "worst": 8367744.445800781,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 10.0
+   },
+   "our_submission": {
+    "file": "submissions/vectoradd.py",
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.6,
+     "count": 5,
+     "passed": 5,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 1181.930661201477,
+    "ranked_case": "size: 16384; seed: 54352",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.8,
+     "cases": [
+      {
+       "spec": "size: 16384; seed: 54352",
+       "runs": 3.0,
+       "mean": 1181930.661201477,
+       "std": 689.5567765533541,
+       "err": 398.11579056460965,
+       "best": 1181151.9861221313,
+       "worst": 1182464.0035629272,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 10.0
+   },
+   "leaderboard_mode_every_case": [
+    {
+     "spec": "size: 1024; seed: 31232",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 12.166079990565777
+    },
+    {
+     "spec": "size: 2048; seed: 4052",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 26.443199925124645
+    },
+    {
+     "spec": "size: 4096; seed: 2146",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 82.57230715109752
+    },
+    {
+     "spec": "size: 8192; seed: 3129",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 302.37155490451386
+    },
+    {
+     "spec": "size: 16384; seed: 54352",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 1183.135986328125
+    }
+   ],
+   "timing": {
+    "problem": "vectoradd",
+    "submission": "submissions/vectoradd.py",
+    "baseline": "official",
+    "rounds": 3,
+    "mem_cap_gb": 10.0,
+    "cases": [
+     {
+      "spec": "size: 1024; seed: 31232",
+      "official": [
+       {
+        "mean": 15777.280004695058,
+        "std": 500.7433004550207,
+        "best": 14911.999925971031,
+        "runs": 100.0
+       },
+       {
+        "mean": 15890.240101143718,
+        "std": 568.5216778079099,
+        "best": 14944.000169634819,
+        "runs": 100.0
+       },
+       {
+        "mean": 15831.99999295175,
+        "std": 526.9998968569274,
+        "best": 14976.000413298607,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 11678.08004654944,
+        "std": 387.6678224339013,
+        "best": 11008.000001311302,
+        "runs": 100.0
+       },
+       {
+        "mean": 11703.04000377655,
+        "std": 362.3550666745594,
+        "best": 11199.99960064888,
+        "runs": 100.0
+       },
+       {
+        "mean": 11646.720003336668,
+        "std": 307.0652502483438,
+        "best": 11136.000044643879,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.3557023012211398,
+      "speedup_per_round": [
+       1.3510166004862094,
+       1.3577873865265748,
+       1.3593526751236436
+      ],
+      "median_mean_us": {
+       "official": 15.83199999295175,
+       "ours": 11.67808004654944
+      }
+     },
+     {
+      "spec": "size: 2048; seed: 4052",
+      "official": [
+       {
+        "mean": 33820.16006857157,
+        "std": 497.14360191997304,
+        "best": 32864.00064826012,
+        "runs": 100.0
+       },
+       {
+        "mean": 33860.160037875175,
+        "std": 556.3731499435745,
+        "best": 32864.00064826012,
+        "runs": 100.0
+       },
+       {
+        "mean": 33815.99999964237,
+        "std": 500.62873759793945,
+        "best": 32800.00016093254,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 25599.999353289604,
+        "std": 32.00024366378784,
+        "best": 25567.999109625816,
+        "runs": 3.0
+       },
+       {
+        "mean": 25966.71998500824,
+        "std": 448.58650203035205,
+        "best": 25087.999179959297,
+        "runs": 100.0
+       },
+       {
+        "mean": 26063.040010631084,
+        "std": 479.35207749390685,
+        "best": 25119.999423623085,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.3024425144222094,
+      "speedup_per_round": [
+       1.3211000360523708,
+       1.3039829465340318,
+       1.2974695195130292
+      ],
+      "median_mean_us": {
+       "official": 33.82016006857157,
+       "ours": 25.96671998500824
+      }
+     },
+     {
+      "spec": "size: 4096; seed: 2146",
+      "official": [
+       {
+        "mean": 130762.66717343104,
+        "std": 579.5729150687258,
+        "best": 129728.00433635712,
+        "runs": 21.0
+       },
+       {
+        "mean": 130714.94667153609,
+        "std": 800.5892146321887,
+        "best": 129567.99566745758,
+        "runs": 38.0
+       },
+       {
+        "mean": 130272.00102806091,
+        "std": 209.835085859472,
+        "best": 130048.006772995,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 81910.66669921081,
+        "std": 400.0668938180743,
+        "best": 81440.00172615051,
+        "runs": 24.0
+       },
+       {
+        "mean": 81932.79802799225,
+        "std": 167.19935924216628,
+        "best": 81759.9967122078,
+        "runs": 5.0
+       },
+       {
+        "mean": 81991.99922382832,
+        "std": 362.9125233221406,
+        "best": 81408.00148248672,
+        "runs": 20.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.5953921972355622,
+      "speedup_per_round": [
+       1.596405846061694,
+       1.5953921972355622,
+       1.5888379629875105
+      ],
+      "median_mean_us": {
+       "official": 130.7149466715361,
+       "ours": 81.93279802799225
+      }
+     },
+     {
+      "spec": "size: 8192; seed: 3129",
+      "official": [
+       {
+        "mean": 499311.99103593826,
+        "std": 752.497713232729,
+        "best": 498656.0046672821,
+        "runs": 4.0
+       },
+       {
+        "mean": 499605.33777872723,
+        "std": 208.21004798075347,
+        "best": 499392.0028209686,
+        "runs": 3.0
+       },
+       {
+        "mean": 499445.3390439351,
+        "std": 547.1226945886789,
+        "best": 498816.01333618164,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 301631.9990158081,
+        "std": 673.1425853019884,
+        "best": 300927.996635437,
+        "runs": 5.0
+       },
+       {
+        "mean": 301395.20168304443,
+        "std": 621.5657370235929,
+        "best": 300384.0148448944,
+        "runs": 5.0
+       },
+       {
+        "mean": 301991.99728667736,
+        "std": 1143.166714395096,
+        "best": 300287.99176216125,
+        "runs": 16.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.6558101947855999,
+      "speedup_per_round": [
+       1.6553681063850592,
+       1.6576419763448194,
+       1.6538363384835582
+      ],
+      "median_mean_us": {
+       "official": 499.4453390439351,
+       "ours": 301.6319990158081
+      }
+     },
+     {
+      "spec": "size: 16384; seed: 54352",
+      "official": [
+       {
+        "mean": 7352306.232452393,
+        "std": 1046997.4457204209,
+        "best": 5653823.8525390625,
+        "runs": 100.0
+       },
+       {
+        "mean": 6983003.51858139,
+        "std": 1148774.355197505,
+        "best": 3536031.96144104,
+        "runs": 100.0
+       },
+       {
+        "mean": 7161399.040222168,
+        "std": 1048916.5594473782,
+        "best": 4520671.844482422,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 1182698.647181193,
+        "std": 657.59553993677,
+        "best": 1182271.957397461,
+        "runs": 3.0
+       },
+       {
+        "mean": 1182688.037554423,
+        "std": 1514.2035535449897,
+        "best": 1180992.0072555542,
+        "runs": 3.0
+       },
+       {
+        "mean": 1183519.999186198,
+        "std": 863.9693267046343,
+        "best": 1182656.0497283936,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 6.055134211314456,
+      "speedup_per_round": [
+       6.216550809435395,
+       5.904349496102904,
+       6.050932003807649
+      ],
+      "median_mean_us": {
+       "official": 7161.399040222168,
+       "ours": 1182.698647181193
+      }
+     }
+    ],
+    "geomean_speedup": 1.9506750867402856,
+    "cases_timed": 5,
+    "cases_total": 5
+   }
+  },
+  "grayscale": {
+   "official_submission": {
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.1,
+     "count": 3,
+     "passed": 3,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": null,
+    "ranked_mean_us": null,
+    "ranked_case": "size: 16384; seed: 54352",
+    "leaderboard": {
+     "exit": 1,
+     "check": null,
+     "seconds": 4.0,
+     "cases": [],
+     "crash": "CUDA out of memory (under the per-process memory cap)"
+    },
+    "mem_cap_gb": 10.0
+   },
+   "our_submission": {
+    "file": "submissions/grayscale.py",
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.6,
+     "count": 3,
+     "passed": 3,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": null,
+    "ranked_mean_us": null,
+    "ranked_case": "size: 16384; seed: 54352",
+    "leaderboard": {
+     "exit": 1,
+     "check": null,
+     "seconds": 4.4,
+     "cases": [],
+     "crash": "CUDA out of memory (under the per-process memory cap)"
+    },
+    "mem_cap_gb": 10.0
+   },
+   "leaderboard_mode_every_case": [
+    {
+     "spec": "size: 512; seed: 54352",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 11.423679990693927
+    },
+    {
+     "spec": "size: 1024; seed: 93246",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 21.87424000352621
+    },
+    {
+     "spec": "size: 2048; seed: 6256",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 63.25638125694933
+    },
+    {
+     "spec": "size: 4096; seed: 8841",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 210.91657025473458
+    },
+    {
+     "spec": "size: 8192; seed: 6252",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 794.8053280512491
+    },
+    {
+     "spec": "size: 16384; seed: 54352",
+     "check": null,
+     "crash": "CUDA out of memory (under the per-process memory cap)",
+     "mean_us": null
+    }
+   ],
+   "timing": {
+    "problem": "grayscale",
+    "submission": "submissions/grayscale.py",
+    "baseline": "official",
+    "rounds": 3,
+    "mem_cap_gb": 10.0,
+    "cases": [
+     {
+      "spec": "size: 512; seed: 54352",
+      "official": [
+       {
+        "mean": 3963753.5786628723,
+        "std": 1535570.936259869,
+        "best": 504992.0082092285,
+        "runs": 100.0
+       },
+       {
+        "mean": 3763184.96376276,
+        "std": 1582495.9597748017,
+        "best": 491263.9856338501,
+        "runs": 100.0
+       },
+       {
+        "mean": 4583565.435409546,
+        "std": 1024035.5478630288,
+        "best": 2607424.020767212,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 11217.279974371195,
+        "std": 284.63748054579884,
+        "best": 10719.99967098236,
+        "runs": 100.0
+       },
+       {
+        "mean": 11257.920013740659,
+        "std": 338.3107125927091,
+        "best": 10784.000158309937,
+        "runs": 100.0
+       },
+       {
+        "mean": 11297.27995954454,
+        "std": 446.7496380742096,
+        "best": 10591.999627649784,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 352.0857826157036,
+      "speedup_per_round": [
+       353.36138419644533,
+       334.2700036214212,
+       405.72292196203455
+      ],
+      "median_mean_us": {
+       "official": 3963.7535786628723,
+       "ours": 11.257920013740659
+      }
+     },
+     {
+      "spec": "size: 1024; seed: 93246",
+      "official": [
+       {
+        "mean": 4153688.331246376,
+        "std": 1350050.7376180144,
+        "best": 516896.00944519043,
+        "runs": 100.0
+       },
+       {
+        "mean": 4631710.386276245,
+        "std": 1272093.5909640908,
+        "best": 3242815.9713745117,
+        "runs": 100.0
+       },
+       {
+        "mean": 4497392.334938049,
+        "std": 905211.3099686513,
+        "best": 2602655.8876037598,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 21862.39991337061,
+        "std": 384.296107171517,
+        "best": 21120.00063061714,
+        "runs": 100.0
+       },
+       {
+        "mean": 21806.079987436533,
+        "std": 378.4466136284557,
+        "best": 21183.999255299568,
+        "runs": 100.0
+       },
+       {
+        "mean": 21843.839958310127,
+        "std": 448.9405514868624,
+        "best": 20864.00054395199,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 205.88835770274406,
+      "speedup_per_round": [
+       189.9923314780306,
+       212.40453987808826,
+       205.88835770274406
+      ],
+      "median_mean_us": {
+       "official": 4497.392334938049,
+       "ours": 21.843839958310127
+      }
+     },
+     {
+      "spec": "size: 2048; seed: 6256",
+      "official": [
+       {
+        "mean": 4553338.861465454,
+        "std": 1119067.4019982987,
+        "best": 2782880.0678253174,
+        "runs": 100.0
+       },
+       {
+        "mean": 4595492.787361145,
+        "std": 1069798.1642445913,
+        "best": 1927520.0366973877,
+        "runs": 100.0
+       },
+       {
+        "mean": 4236291.178166866,
+        "std": 1434200.67414266,
+        "best": 494399.9946117401,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 62936.47122733733,
+        "std": 254.3763966786433,
+        "best": 62559.99952554703,
+        "runs": 17.0
+       },
+       {
+        "mean": 62904.891040590075,
+        "std": 173.6420752114262,
+        "best": 62559.99952554703,
+        "runs": 9.0
+       },
+       {
+        "mean": 62890.66871007284,
+        "std": 48.881179615446264,
+        "best": 62848.00171852112,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 72.38449643808082,
+      "speedup_per_round": [
+       72.3481754326202,
+       73.05461803273536,
+       67.35961415351215
+      ],
+      "median_mean_us": {
+       "official": 4553.338861465454,
+       "ours": 62.90489104059007
+      }
+     },
+     {
+      "spec": "size: 4096; seed: 8841",
+      "official": [
+       {
+        "mean": 4897724.7977256775,
+        "std": 690800.6923174688,
+        "best": 2414016.008377075,
+        "runs": 100.0
+       },
+       {
+        "mean": 5448491.523265839,
+        "std": 397098.0174975455,
+        "best": 2877919.912338257,
+        "runs": 100.0
+       },
+       {
+        "mean": 4450416.638851166,
+        "std": 1513046.5478748856,
+        "best": 1180608.0341339111,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 210119.99994516373,
+        "std": 327.7727741831492,
+        "best": 209856.00352287292,
+        "runs": 4.0
+       },
+       {
+        "mean": 210616.00372195244,
+        "std": 586.255968670786,
+        "best": 209984.00449752808,
+        "runs": 8.0
+       },
+       {
+        "mean": 210694.40245628357,
+        "std": 465.5969556239981,
+        "best": 210176.0059595108,
+        "runs": 5.0
+       }
+      ],
+      "errors": [],
+      "speedup": 23.254286052219825,
+      "speedup_per_round": [
+       23.309179511725993,
+       25.869313950419162,
+       21.122614492687205
+      ],
+      "median_mean_us": {
+       "official": 4897.7247977256775,
+       "ours": 210.61600372195244
+      }
+     },
+     {
+      "spec": "size: 8192; seed: 6252",
+      "official": [
+       {
+        "mean": 12425383.72039795,
+        "std": 1616727.7654961431,
+        "best": 9422335.624694824,
+        "runs": 100.0
+       },
+       {
+        "mean": 12706576.585769653,
+        "std": 1757747.6317696169,
+        "best": 9773344.039916992,
+        "runs": 100.0
+       },
+       {
+        "mean": 12579035.243988037,
+        "std": 1673884.5334053342,
+        "best": 9661312.103271484,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 794887.9897594452,
+        "std": 1319.4807866389688,
+        "best": 794175.9824752808,
+        "runs": 4.0
+       },
+       {
+        "mean": 795519.9877421061,
+        "std": 1215.5714589933946,
+        "best": 794207.9901695251,
+        "runs": 3.0
+       },
+       {
+        "mean": 794346.6703097025,
+        "std": 688.0782248550771,
+        "best": 793663.9785766602,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 15.824915467391572,
+      "speedup_per_round": [
+       15.631615876040861,
+       15.972667917287966,
+       15.835699593332066
+      ],
+      "median_mean_us": {
+       "official": 12579.035243988037,
+       "ours": 794.8879897594452
+      }
+     },
+     {
+      "spec": "size: 16384; seed: 54352",
+      "official": [],
+      "ours": [],
+      "errors": [
+       {
+        "who": "official",
+        "round": 0,
+        "error": "CUDA out of memory (under the per-process memory cap)"
+       },
+       {
+        "who": "ours",
+        "round": 0,
+        "error": "CUDA out of memory (under the per-process memory cap)"
+       }
+      ]
+     }
+    ],
+    "geomean_speedup": 71.9704219533859,
+    "cases_timed": 5,
+    "cases_total": 6
+   }
+  },
+  "matmul": {
+   "official_submission": {
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 7.8,
+     "count": 5,
+     "passed": 5,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 663.2106701532999,
+    "ranked_case": "m: 4096; n: 5120; k: 4096; seed: 123456",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 7.3,
+     "cases": [
+      {
+       "spec": "m: 4096; n: 5120; k: 4096; seed: 123456",
+       "runs": 3.0,
+       "mean": 663210.6701532999,
+       "std": 97.75911012675692,
+       "err": 56.44124854742138,
+       "best": 663103.997707367,
+       "worst": 663295.9842681885,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 4
+   },
+   "our_submission": {
+    "file": "submissions/matmul.py",
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.9,
+     "count": 5,
+     "passed": 5,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 608.6506644884745,
+    "ranked_case": "m: 4096; n: 5120; k: 4096; seed: 123456",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.8,
+     "cases": [
+      {
+       "spec": "m: 4096; n: 5120; k: 4096; seed: 123456",
+       "runs": 3.0,
+       "mean": 608650.6644884745,
+       "std": 351.0463529073506,
+       "err": 202.67670634909524,
+       "best": 608255.9823989868,
+       "worst": 608928.0247688293,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 5.0
+   },
+   "leaderboard_mode_every_case": [
+    {
+     "spec": "m: 128; n: 128; k: 128; seed: 43214",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 8.774080015718937
+    },
+    {
+     "spec": "m: 256; n: 256; k: 256; seed: 423011",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 9.65343994088471
+    },
+    {
+     "spec": "m: 512; n: 512; k: 512; seed: 123456",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 11.430400013923645
+    },
+    {
+     "spec": "m: 1024; n: 1024; k: 1024; seed: 1029",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 22.386560048907995
+    },
+    {
+     "spec": "m: 2048; n: 2048; k: 2048; seed: 75342",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 75.78016050159931
+    },
+    {
+     "spec": "m: 1024; n: 1536; k: 1024; seed: 321",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 25.181120075285435
+    },
+    {
+     "spec": "m: 2048; n: 3072; k: 2048; seed: 32412",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 111.61018190058795
+    },
+    {
+     "spec": "m: 4096; n: 5120; k: 4096; seed: 123456",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 608.5226734479269
+    }
+   ],
+   "timing": {
+    "problem": "matmul",
+    "submission": "submissions/matmul.py",
+    "baseline": "official",
+    "rounds": 3,
+    "mem_cap_gb": 5.0,
+    "cases": [
+     {
+      "spec": "m: 128; n: 128; k: 128; seed: 43214",
+      "official": [
+       {
+        "mean": 11450.560037046671,
+        "std": 498.80059754249663,
+        "best": 10912.000201642513,
+        "runs": 100.0
+       },
+       {
+        "mean": 11443.52002069354,
+        "std": 493.3972698212594,
+        "best": 10847.999714314938,
+        "runs": 100.0
+       },
+       {
+        "mean": 11357.440035790205,
+        "std": 457.338213424524,
+        "best": 10847.999714314938,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 8450.559861958027,
+        "std": 321.50539642030344,
+        "best": 8191.999979317188,
+        "runs": 100.0
+       },
+       {
+        "mean": 8464.9598877877,
+        "std": 310.40004710306687,
+        "best": 8031.999692320824,
+        "runs": 100.0
+       },
+       {
+        "mean": 8406.079830601811,
+        "std": 216.97240898708938,
+        "best": 8000.00037997961,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.3541730024550152,
+      "speedup_per_round": [
+       1.3550060852883579,
+       1.3518693735575729,
+       1.3510982841780956
+      ],
+      "median_mean_us": {
+       "official": 11.44352002069354,
+       "ours": 8.450559861958027
+      }
+     },
+     {
+      "spec": "m: 256; n: 256; k: 256; seed: 423011",
+      "official": [
+       {
+        "mean": 12406.399976462126,
+        "std": 514.8104799062078,
+        "best": 11744.000017642975,
+        "runs": 100.0
+       },
+       {
+        "mean": 12422.400014474988,
+        "std": 453.1193581044913,
+        "best": 11711.999773979187,
+        "runs": 100.0
+       },
+       {
+        "mean": 12428.79998870194,
+        "std": 509.69176092949954,
+        "best": 11680.000461637974,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 9079.272774132814,
+        "std": 28.945047398885826,
+        "best": 9023.99979531765,
+        "runs": 11.0
+       },
+       {
+        "mean": 9156.160056591034,
+        "std": 172.81405524154528,
+        "best": 8832.000195980072,
+        "runs": 100.0
+       },
+       {
+        "mean": 9225.279996171594,
+        "std": 307.31358040745033,
+        "best": 8767.999708652496,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.3567259569182346,
+      "speedup_per_round": [
+       1.3664530502716496,
+       1.3567259569182346,
+       1.3472545000108156
+      ],
+      "median_mean_us": {
+       "official": 12.422400014474988,
+       "ours": 9.156160056591034
+      }
+     },
+     {
+      "spec": "m: 512; n: 512; k: 512; seed: 123456",
+      "official": [
+       {
+        "mean": 14617.60001257062,
+        "std": 449.22195736342434,
+        "best": 14112.000353634357,
+        "runs": 100.0
+       },
+       {
+        "mean": 14559.35999751091,
+        "std": 476.3982243523031,
+        "best": 14047.999866306782,
+        "runs": 100.0
+       },
+       {
+        "mean": 14656.000016257167,
+        "std": 427.41751123625295,
+        "best": 14080.00010997057,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 10897.920038551092,
+        "std": 282.2985006743344,
+        "best": 10495.999827980995,
+        "runs": 100.0
+       },
+       {
+        "mean": 10834.87999625504,
+        "std": 209.22570660380293,
+        "best": 10495.999827980995,
+        "runs": 100.0
+       },
+       {
+        "mean": 10794.666906197866,
+        "std": 18.475349293421527,
+        "best": 10784.000158309937,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.3491243112635336,
+      "speedup_per_round": [
+       1.3413201749380856,
+       1.3437490772895682,
+       1.3577074812602394
+      ],
+      "median_mean_us": {
+       "official": 14.61760001257062,
+       "ours": 10.83487999625504
+      }
+     },
+     {
+      "spec": "m: 1024; n: 1024; k: 1024; seed: 1029",
+      "official": [
+       {
+        "mean": 26263.680011034012,
+        "std": 516.1773892930119,
+        "best": 25248.000398278236,
+        "runs": 100.0
+       },
+       {
+        "mean": 26274.880096316338,
+        "std": 544.3345273961693,
+        "best": 25248.000398278236,
+        "runs": 100.0
+       },
+       {
+        "mean": 26312.95993924141,
+        "std": 600.2539949950443,
+        "best": 25407.999753952026,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 21673.92000555992,
+        "std": 416.17888304113853,
+        "best": 21152.00087428093,
+        "runs": 100.0
+       },
+       {
+        "mean": 21676.47998780012,
+        "std": 426.37318085550334,
+        "best": 21120.00063061714,
+        "runs": 100.0
+       },
+       {
+        "mean": 21639.999970793724,
+        "std": 356.57996733170324,
+        "best": 21152.00087428093,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.2122809390076252,
+      "speedup_per_round": [
+       1.2117641849880731,
+       1.2121377691905821,
+       1.2159408491106523
+      ],
+      "median_mean_us": {
+       "official": 26.274880096316338,
+       "ours": 21.67392000555992
+      }
+     },
+     {
+      "spec": "m: 2048; n: 2048; k: 2048; seed: 75342",
+      "official": [
+       {
+        "mean": 83679.03048943992,
+        "std": 832.1563444894937,
+        "best": 82240.00036716461,
+        "runs": 99.0
+       },
+       {
+        "mean": 83721.2797999382,
+        "std": 951.8009705754415,
+        "best": 81855.99744319916,
+        "runs": 100.0
+       },
+       {
+        "mean": 83568.95990669727,
+        "std": 866.7964215652445,
+        "best": 81440.00172615051,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 75386.35274943184,
+        "std": 694.0802184177219,
+        "best": 74271.99929952621,
+        "runs": 85.0
+       },
+       {
+        "mean": 75459.87892933567,
+        "std": 745.539399795869,
+        "best": 74047.9975938797,
+        "runs": 99.0
+       },
+       {
+        "mean": 75257.59996736751,
+        "std": 692.543823236097,
+        "best": 73919.99661922455,
+        "runs": 85.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.1100023736069466,
+      "speedup_per_round": [
+       1.1100023736069466,
+       1.109480706672468,
+       1.1104388120659396
+      ],
+      "median_mean_us": {
+       "official": 83.67903048943991,
+       "ours": 75.38635274943184
+      }
+     },
+     {
+      "spec": "m: 1024; n: 1536; k: 1024; seed: 321",
+      "official": [
+       {
+        "mean": 30078.080035746098,
+        "std": 657.4245015056933,
+        "best": 29311.999678611755,
+        "runs": 100.0
+       },
+       {
+        "mean": 30092.480033636093,
+        "std": 580.7373753144178,
+        "best": 29279.999434947968,
+        "runs": 100.0
+       },
+       {
+        "mean": 31766.400076448917,
+        "std": 17186.354125608894,
+        "best": 28991.999104619026,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 24758.079946041107,
+        "std": 393.91094921228375,
+        "best": 24159.999564290047,
+        "runs": 100.0
+       },
+       {
+        "mean": 24838.39999884367,
+        "std": 474.4841897001094,
+        "best": 24224.000051617622,
+        "runs": 100.0
+       },
+       {
+        "mean": 24746.559895575047,
+        "std": 373.5979370104604,
+        "best": 24288.000538945198,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.2154609767486422,
+      "speedup_per_round": [
+       1.2148793485318587,
+       1.2115305347782876,
+       1.283669334666961
+      ],
+      "median_mean_us": {
+       "official": 30.092480033636093,
+       "ours": 24.758079946041107
+      }
+     },
+     {
+      "spec": "m: 2048; n: 3072; k: 2048; seed: 32412",
+      "official": [
+       {
+        "mean": 123625.41258335114,
+        "std": 498.8005723043958,
+        "best": 122720.00312805176,
+        "runs": 17.0
+       },
+       {
+        "mean": 123306.66681130727,
+        "std": 208.2066125325257,
+        "best": 123103.99860143661,
+        "runs": 3.0
+       },
+       {
+        "mean": 123346.52637180529,
+        "std": 535.1758576495146,
+        "best": 122624.0023970604,
+        "runs": 19.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 111654.40082550049,
+        "std": 223.3149333434407,
+        "best": 111455.999314785,
+        "runs": 5.0
+       },
+       {
+        "mean": 111745.4543709755,
+        "std": 516.2191004576957,
+        "best": 110944.002866745,
+        "runs": 22.0
+       },
+       {
+        "mean": 111535.51507176775,
+        "std": 623.4418785421448,
+        "best": 110784.00164842606,
+        "runs": 33.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.1047171043851454,
+      "speedup_per_round": [
+       1.1072148672093953,
+       1.1034602481632099,
+       1.105894622824288
+      ],
+      "median_mean_us": {
+       "official": 123.34652637180528,
+       "ours": 111.65440082550049
+      }
+     },
+     {
+      "spec": "m: 4096; n: 5120; k: 4096; seed: 123456",
+      "official": [
+       {
+        "mean": 663957.3375384012,
+        "std": 121.14506340847309,
+        "best": 663872.0035552979,
+        "runs": 3.0
+       },
+       {
+        "mean": 663722.6740519205,
+        "std": 489.834605681452,
+        "best": 663424.015045166,
+        "runs": 3.0
+       },
+       {
+        "mean": 663935.9990755717,
+        "std": 319.9875359392955,
+        "best": 663616.0016059875,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 610368.013381958,
+        "std": 917.4659011620522,
+        "best": 609600.0075340271,
+        "runs": 4.0
+       },
+       {
+        "mean": 610591.987768809,
+        "std": 532.5906464240543,
+        "best": 609983.9806556702,
+        "runs": 3.0
+       },
+       {
+        "mean": 610154.6883583069,
+        "std": 288.6018923663625,
+        "best": 609856.0094833374,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.087763422261926,
+      "speedup_per_round": [
+       1.0877983822571449,
+       1.0870150400716176,
+       1.088143730997085
+      ],
+      "median_mean_us": {
+       "official": 663.9359990755717,
+       "ours": 610.368013381958
+      }
+     }
+    ],
+    "geomean_speedup": 1.2188745198705244,
+    "cases_timed": 8,
+    "cases_total": 8
+   }
+  },
+  "conv2d": {
+   "official_submission": {
+    "test_pass": false,
+    "test": {
+     "exit": 112,
+     "check": "fail",
+     "seconds": 7.1,
+     "count": 5,
+     "passed": 0,
+     "errors": {
+      "test.0.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 1848 ERROR AT (0, 0, 0, 10): 1.0024813413619995 0.9994728565216064 ERROR AT (0, 0, 0, 12): -0.396500825881958 -0.3927226662635803 ERROR AT (0, 0, 0, 18): 0.9007083773612976 0.8976171016693115 ERROR AT (0, 0",
+      "test.1.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 3651 ERROR AT (0, 0, 0, 5): 2.76863431930542 2.7759287357330322 ERROR AT (0, 0, 0, 9): -5.4214935302734375 -5.411501884460449 ERROR AT (0, 0, 0, 10): -0.27771008014678955 -0.28147634863853455 ERROR AT (0, 0",
+      "test.2.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 17756 ERROR AT (0, 0, 0, 2): -0.954588770866394 -0.9615355730056763 ERROR AT (0, 0, 0, 3): -1.1033499240875244 -1.1066615581512451 ERROR AT (0, 0, 0, 10): -3.7709779739379883 -3.780066967010498 ERROR AT (0,",
+      "test.3.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 34544 ERROR AT (0, 0, 0, 3): -3.5134036540985107 -3.4936485290527344 ERROR AT (0, 0, 0, 8): 22.380287170410156 22.405250549316406 ERROR AT (0, 0, 0, 11): -7.187591552734375 -7.179340362548828 ERROR AT (0, 0",
+      "test.4.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 159737 ERROR AT (0, 0, 0, 4): 6.702758312225342 6.661951065063477 ERROR AT (0, 0, 0, 6): 3.893951654434204 3.8757786750793457 ERROR AT (0, 0, 0, 12): -4.125826358795166 -4.111043930053711 ERROR AT (0, 0, 0,"
+     }
+    },
+    "ranked_leaderboard_pass": null,
+    "ranked_mean_us": null,
+    "ranked_case": "size: 256; kernelsize: 32; channels: 128; batch: 1; seed: 6252",
+    "leaderboard": null,
+    "mem_cap_gb": 4
+   },
+   "our_submission": {
+    "file": "submissions/conv2d.py",
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 6.2,
+     "count": 5,
+     "passed": 5,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 473471.426486969,
+    "ranked_case": "size: 256; kernelsize: 32; channels: 128; batch: 1; seed: 6252",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 151.1,
+     "cases": [
+      {
+       "spec": "size: 256; kernelsize: 32; channels: 128; batch: 1; seed: 6252",
+       "runs": 64.0,
+       "mean": 473471426.486969,
+       "std": 13069281.948288722,
+       "err": 1633660.2435360902,
+       "best": 442759521.484375,
+       "worst": 511364776.6113281,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 5.0
+   },
+   "leaderboard_mode_every_case": [
+    {
+     "spec": "size: 128; kernelsize: 8; channels: 64; batch: 4; seed: 54352",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 982.775996128718
+    },
+    {
+     "spec": "size: 128; kernelsize: 16; channels: 64; batch: 4; seed: 93246",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 1718.506654103597
+    },
+    {
+     "spec": "size: 256; kernelsize: 16; channels: 128; batch: 2; seed: 6256",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 103232.41767883301
+    },
+    {
+     "spec": "size: 256; kernelsize: 16; channels: 128; batch: 2; seed: 8841",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 101557.92533874512
+    },
+    {
+     "spec": "size: 256; kernelsize: 32; channels: 128; batch: 1; seed: 6252",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 432490.70347377233
+    }
+   ],
+   "timing": {
+    "problem": "conv2d",
+    "submission": "submissions/conv2d.py",
+    "baseline": "submissions/baselines/conv2d.py",
+    "rounds": 3,
+    "mem_cap_gb": 5.0,
+    "cases": [
+     {
+      "spec": "size: 128; kernelsize: 8; channels: 64; batch: 4; seed: 54352",
+      "official": [
+       {
+        "mean": 978726.3929843903,
+        "std": 2804.984255445847,
+        "best": 975871.9801902771,
+        "runs": 10.0
+       },
+       {
+        "mean": 977125.3218253454,
+        "std": 3318.536031894384,
+        "best": 972639.9779319763,
+        "runs": 12.0
+       },
+       {
+        "mean": 981324.1577148438,
+        "std": 18501.433234032487,
+        "best": 970528.0065536499,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 983508.158326149,
+        "std": 28225.202101679082,
+        "best": 969503.9987564087,
+        "runs": 100.0
+       },
+       {
+        "mean": 976512.0020934513,
+        "std": 3514.123942998537,
+        "best": 970368.0276870728,
+        "runs": 14.0
+       },
+       {
+        "mean": 981882.8815221786,
+        "std": 23677.97288341096,
+        "best": 970624.029636383,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 0.9967852698145679,
+      "speedup_per_round": [
+       0.9951380521846439,
+       1.0006280718829663,
+       0.9994309669535447
+      ],
+      "median_mean_us": {
+       "official": 978.7263929843903,
+       "ours": 981.8828815221786
+      }
+     },
+     {
+      "spec": "size: 128; kernelsize: 16; channels: 64; batch: 4; seed: 93246",
+      "official": [
+       {
+        "mean": 1906656.0006141663,
+        "std": 409918.7515039683,
+        "best": 1809183.955192566,
+        "runs": 100.0
+       },
+       {
+        "mean": 1834355.9801578522,
+        "std": 4985.190465191023,
+        "best": 1828863.9783859253,
+        "runs": 8.0
+       },
+       {
+        "mean": 1828889.3302281697,
+        "std": 8718.894974240531,
+        "best": 1812255.9785842896,
+        "runs": 24.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 1709418.6743100483,
+        "std": 5906.232121808701,
+        "best": 1703232.0499420166,
+        "runs": 12.0
+       },
+       {
+        "mean": 1709488.022327423,
+        "std": 5313.567025842617,
+        "best": 1702208.0421447754,
+        "runs": 10.0
+       },
+       {
+        "mean": 1713979.9892902374,
+        "std": 4493.429700232118,
+        "best": 1706719.994544983,
+        "runs": 8.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.073044067112225,
+      "speedup_per_round": [
+       1.1153826907756967,
+       1.073044067112225,
+       1.0670424051948917
+      ],
+      "median_mean_us": {
+       "official": 1834.3559801578522,
+       "ours": 1709.488022327423
+      }
+     },
+     {
+      "spec": "size: 256; kernelsize: 16; channels: 128; batch: 2; seed: 6256",
+      "official": [
+       {
+        "mean": 46375828.93371582,
+        "std": 3054379.1064241435,
+        "best": 41450942.99316406,
+        "runs": 100.0
+       },
+       {
+        "mean": 50571430.81665039,
+        "std": 1227344.857185632,
+        "best": 48123584.74731445,
+        "runs": 100.0
+       },
+       {
+        "mean": 49394594.19250488,
+        "std": 1272904.8836675575,
+        "best": 47045505.52368164,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 46447200.355529785,
+        "std": 3072657.485468507,
+        "best": 41170848.84643555,
+        "runs": 100.0
+       },
+       {
+        "mean": 47574417.61016846,
+        "std": 3447273.5405904846,
+        "best": 42328544.61669922,
+        "runs": 100.0
+       },
+       {
+        "mean": 47308454.76400973,
+        "std": 469509.6631773868,
+        "best": 46620544.43359375,
+        "runs": 99.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.0440965455097089,
+      "speedup_per_round": [
+       0.9984633859249287,
+       1.0629963193882874,
+       1.0440965455097089
+      ],
+      "median_mean_us": {
+       "official": 49394.59419250488,
+       "ours": 47308.45476400973
+      }
+     },
+     {
+      "spec": "size: 256; kernelsize: 16; channels: 128; batch: 2; seed: 8841",
+      "official": [
+       {
+        "mean": 48134388.732910156,
+        "std": 1296305.6050811259,
+        "best": 45256542.20581055,
+        "runs": 100.0
+       },
+       {
+        "mean": 59264947.662353516,
+        "std": 9153632.206160411,
+        "best": 40861663.818359375,
+        "runs": 100.0
+       },
+       {
+        "mean": 49801781.33646647,
+        "std": 112898.38666597554,
+        "best": 49674175.26245117,
+        "runs": 6.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 48894314.613342285,
+        "std": 2015082.5410250125,
+        "best": 43754913.330078125,
+        "runs": 100.0
+       },
+       {
+        "mean": 50946890.25878906,
+        "std": 7596570.192906179,
+        "best": 42847423.5534668,
+        "runs": 100.0
+       },
+       {
+        "mean": 49604296.366373695,
+        "std": 161368.76375327734,
+        "best": 49311904.90722656,
+        "runs": 12.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.0039812069630858,
+      "speedup_per_round": [
+       0.9844577864227846,
+       1.163269187997779,
+       1.0039812069630858
+      ],
+      "median_mean_us": {
+       "official": 49801.78133646647,
+       "ours": 49604.296366373695
+      }
+     },
+     {
+      "spec": "size: 256; kernelsize: 32; channels: 128; batch: 1; seed: 6252",
+      "official": [
+       {
+        "mean": 8024123209.635417,
+        "std": 393866477.9438272,
+        "best": 7598892578.125,
+        "runs": 3.0
+       },
+       {
+        "mean": 10277560221.354166,
+        "std": 84654576.8019506,
+        "best": 10190154296.875,
+        "runs": 3.0
+       },
+       {
+        "mean": 12557953450.520834,
+        "std": 94396803.38905345,
+        "best": 12450877929.6875,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 110233184.81445312,
+        "std": 20165.608288805175,
+        "best": 110210144.04296875,
+        "runs": 3.0
+       },
+       {
+        "mean": 250287965.77453613,
+        "std": 3522479.8694876037,
+        "best": 246808258.05664062,
+        "runs": 40.0
+       },
+       {
+        "mean": 465921633.6337003,
+        "std": 8736406.997041602,
+        "best": 444662780.76171875,
+        "runs": 22.0
+       }
+      ],
+      "errors": [],
+      "speedup": 41.06294199782812,
+      "speedup_per_round": [
+       72.79226508008269,
+       41.06294199782812,
+       26.952930587450858
+      ],
+      "median_mean_us": {
+       "official": 10277560.221354166,
+       "ours": 250287.96577453613
+      }
+     }
+    ],
+    "geomean_speedup": 2.150934049968282,
+    "cases_timed": 5,
+    "cases_total": 5
+   }
+  },
+  "histogram": {
+   "official_submission": {
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 6.9,
+     "count": 7,
+     "passed": 7,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 7994.158387184143,
+    "ranked_case": "size: 10485760; seed: 8841; contention: 10",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 11.5,
+     "cases": [
+      {
+       "spec": "size: 10485760; seed: 8841; contention: 10",
+       "runs": 100.0,
+       "mean": 7994158.387184143,
+       "std": 1420848.572523601,
+       "err": 142084.8572523601,
+       "best": 5210976.123809814,
+       "worst": 10081952.095031738,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 4
+   },
+   "our_submission": {
+    "file": "submissions/histogram.py",
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 5.2,
+     "count": 7,
+     "passed": 7,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 93.73824059963226,
+    "ranked_case": "size: 10485760; seed: 8841; contention: 10",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 5.6,
+     "cases": [
+      {
+       "spec": "size: 10485760; seed: 8841; contention: 10",
+       "runs": 25.0,
+       "mean": 93738.24059963226,
+       "std": 459.9096880999644,
+       "err": 91.98193761999288,
+       "best": 93024.00052547455,
+       "worst": 94623.99780750275,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 5.0
+   },
+   "leaderboard_mode_every_case": [
+    {
+     "spec": "size: 1310720; seed: 6252; contention: 10",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 35.09408000856638
+    },
+    {
+     "spec": "size: 2621440; seed: 8841; contention: 10",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 46.969919949769974
+    },
+    {
+     "spec": "size: 2621440; seed: 3411; contention: 40",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 93.88927757740021
+    },
+    {
+     "spec": "size: 2621440; seed: 8753; contention: 90",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 44.66560009866953
+    },
+    {
+     "spec": "size: 5242880; seed: 6252; contention: 10",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 57.35758901254771
+    },
+    {
+     "spec": "size: 10485760; seed: 8841; contention: 10",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 93.4897768828604
+    }
+   ],
+   "timing": {
+    "problem": "histogram",
+    "submission": "submissions/histogram.py",
+    "baseline": "official",
+    "rounds": 3,
+    "mem_cap_gb": 5.0,
+    "cases": [
+     {
+      "spec": "size: 1310720; seed: 6252; contention: 10",
+      "official": [
+       {
+        "mean": 6704482.24067688,
+        "std": 816066.5788491258,
+        "best": 3615488.052368164,
+        "runs": 100.0
+       },
+       {
+        "mean": 6458345.942497253,
+        "std": 1038892.965124375,
+        "best": 4925856.113433838,
+        "runs": 100.0
+       },
+       {
+        "mean": 6358674.864768982,
+        "std": 1125085.3012696702,
+        "best": 2992768.0492401123,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 34578.63279913045,
+        "std": 307.2584037068634,
+        "best": 33727.99977660179,
+        "runs": 79.0
+       },
+       {
+        "mean": 34612.92285758715,
+        "std": 303.1325289679277,
+        "best": 34143.999218940735,
+        "runs": 78.0
+       },
+       {
+        "mean": 34571.20005041361,
+        "std": 352.2900568965498,
+        "best": 33888.00099492073,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 186.7727385294326,
+      "speedup_per_round": [
+       193.8909001875134,
+       186.58770798033268,
+       183.9298275875994
+      ],
+      "median_mean_us": {
+       "official": 6458.345942497253,
+       "ours": 34.57863279913045
+      }
+     },
+     {
+      "spec": "size: 2621440; seed: 8841; contention: 10",
+      "official": [
+       {
+        "mean": 6660135.674476624,
+        "std": 807368.0002203216,
+        "best": 5254047.870635986,
+        "runs": 100.0
+       },
+       {
+        "mean": 6518518.712520599,
+        "std": 1081392.7594266264,
+        "best": 3344928.026199341,
+        "runs": 100.0
+       },
+       {
+        "mean": 6358377.93469429,
+        "std": 1111220.9280396365,
+        "best": 1576640.009880066,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 43784.88918559419,
+        "std": 260.93633986939665,
+        "best": 43264.0016078949,
+        "runs": 36.0
+       },
+       {
+        "mean": 43769.962171900945,
+        "std": 314.2909110873673,
+        "best": 43232.00136423111,
+        "runs": 53.0
+       },
+       {
+        "mean": 43712.00005213419,
+        "std": 250.950234685947,
+        "best": 43296.001851558685,
+        "runs": 33.0
+       }
+      ],
+      "errors": [],
+      "speedup": 148.92676139220657,
+      "speedup_per_round": [
+       152.11036954429238,
+       148.92676139220657,
+       145.46069562387478
+      ],
+      "median_mean_us": {
+       "official": 6518.518712520599,
+       "ours": 43.76996217190094
+      }
+     },
+     {
+      "spec": "size: 2621440; seed: 3411; contention: 40",
+      "official": [
+       {
+        "mean": 6352067.832946777,
+        "std": 1220111.8733144861,
+        "best": 3126624.10736084,
+        "runs": 100.0
+       },
+       {
+        "mean": 5480337.936878204,
+        "std": 1619095.243496309,
+        "best": 1023231.9831848145,
+        "runs": 100.0
+       },
+       {
+        "mean": 6481635.529994965,
+        "std": 1104611.3356082542,
+        "best": 3332384.1094970703,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 43744.710998402705,
+        "std": 289.16859383261686,
+        "best": 43296.001851558685,
+        "runs": 45.0
+       },
+       {
+        "mean": 43711.37259637608,
+        "std": 309.0935400849366,
+        "best": 43104.00038957596,
+        "runs": 51.0
+       },
+       {
+        "mean": 43704.889162823005,
+        "std": 224.7603551631268,
+        "best": 43232.00136423111,
+        "runs": 27.0
+       }
+      ],
+      "errors": [],
+      "speedup": 145.3184252894726,
+      "speedup_per_round": [
+       145.20767626465098,
+       125.37556272786902,
+       148.30458683575574
+      ],
+      "median_mean_us": {
+       "official": 6352.067832946777,
+       "ours": 43.71137259637608
+      }
+     },
+     {
+      "spec": "size: 2621440; seed: 8753; contention: 90",
+      "official": [
+       {
+        "mean": 6750187.847614288,
+        "std": 1108405.9300960272,
+        "best": 3830176.1150360107,
+        "runs": 100.0
+       },
+       {
+        "mean": 6547490.541934967,
+        "std": 1255034.9128154898,
+        "best": 3394687.8910064697,
+        "runs": 100.0
+       },
+       {
+        "mean": 6609730.226993561,
+        "std": 1252896.504960308,
+        "best": 3447455.883026123,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 44022.40019291639,
+        "std": 1833.5019967101846,
+        "best": 43327.998369932175,
+        "runs": 100.0
+       },
+       {
+        "mean": 43869.023319593696,
+        "std": 286.7965411271049,
+        "best": 43391.99885725975,
+        "runs": 43.0
+       },
+       {
+        "mean": 43840.59279605194,
+        "std": 317.97053850945395,
+        "best": 43359.99861359596,
+        "runs": 54.0
+       }
+      ],
+      "errors": [],
+      "speedup": 150.66964629781,
+      "speedup_per_round": [
+       153.33529789455812,
+       149.2508847127807,
+       150.76735521671137
+      ],
+      "median_mean_us": {
+       "official": 6609.730226993561,
+       "ours": 43.869023319593694
+      }
+     },
+     {
+      "spec": "size: 5242880; seed: 6252; contention: 10",
+      "official": [
+       {
+        "mean": 6193138.225078583,
+        "std": 1144277.2534491338,
+        "best": 3151232.0041656494,
+        "runs": 100.0
+       },
+       {
+        "mean": 6460200.6483078,
+        "std": 1123777.5516122652,
+        "best": 3138112.0681762695,
+        "runs": 100.0
+       },
+       {
+        "mean": 6646447.9804039,
+        "std": 930391.5742648313,
+        "best": 3562432.050704956,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 56660.92296059315,
+        "std": 281.44616052806776,
+        "best": 56127.99897789955,
+        "runs": 26.0
+       },
+       {
+        "mean": 56686.34471708331,
+        "std": 295.84028060251364,
+        "best": 56191.99946522713,
+        "runs": 29.0
+       },
+       {
+        "mean": 56462.22188240952,
+        "std": 236.73968179349347,
+        "best": 56031.99824690819,
+        "runs": 18.0
+       }
+      ],
+      "errors": [],
+      "speedup": 114.0150973679122,
+      "speedup_per_round": [
+       109.30175333334793,
+       113.96396575842222,
+       117.71495628078644
+      ],
+      "median_mean_us": {
+       "official": 6460.2006483078,
+       "ours": 56.66092296059315
+      }
+     },
+     {
+      "spec": "size: 10485760; seed: 8841; contention: 10",
+      "official": [
+       {
+        "mean": 6601664.94846344,
+        "std": 1057172.3416743707,
+        "best": 3283679.962158203,
+        "runs": 100.0
+       },
+       {
+        "mean": 6357351.974248886,
+        "std": 1315242.1786006072,
+        "best": 1264063.9543533325,
+        "runs": 100.0
+       },
+       {
+        "mean": 4655141.751766205,
+        "std": 624902.9303706527,
+        "best": 3648063.898086548,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 92551.99879407883,
+        "std": 168.0613314579393,
+        "best": 92320.00261545181,
+        "runs": 4.0
+       },
+       {
+        "mean": 92631.9994032383,
+        "std": 354.1272701180351,
+        "best": 91871.99920415878,
+        "runs": 16.0
+       },
+       {
+        "mean": 92394.66736714046,
+        "std": 121.1483433063944,
+        "best": 92256.00212812424,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 68.68951570017965,
+      "speedup_per_round": [
+       71.32925311696016,
+       68.6301927541752,
+       50.383229729790386
+      ],
+      "median_mean_us": {
+       "official": 6357.351974248886,
+       "ours": 92.55199879407883
+      }
+     }
+    ],
+    "geomean_speedup": 129.74209810066287,
+    "cases_timed": 6,
+    "cases_total": 6
+   }
+  },
+  "prefixsum": {
+   "official_submission": {
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.5,
+     "count": 9,
+     "passed": 9,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": null,
+    "ranked_mean_us": null,
+    "ranked_case": "size: 268435456; seed: 91357",
+    "leaderboard": {
+     "exit": 1,
+     "check": null,
+     "seconds": 4.2,
+     "cases": [],
+     "crash": "CUDA out of memory (under the per-process memory cap)"
+    },
+    "mem_cap_gb": 10.0
+   },
+   "our_submission": {
+    "file": "submissions/prefixsum.py",
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 4.9,
+     "count": 9,
+     "passed": 9,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": null,
+    "ranked_mean_us": null,
+    "ranked_case": "size: 268435456; seed: 91357",
+    "leaderboard": {
+     "exit": 1,
+     "check": null,
+     "seconds": 4.6,
+     "cases": [],
+     "crash": "CUDA out of memory (under the per-process memory cap)"
+    },
+    "mem_cap_gb": 10.0
+   },
+   "leaderboard_mode_every_case": [
+    {
+     "spec": "size: 262144; seed: 12345",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 21.36671982705593
+    },
+    {
+     "spec": "size: 524288; seed: 67890",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 24.589119851589203
+    },
+    {
+     "spec": "size: 1048576; seed: 13579",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 27.8979198820889
+    },
+    {
+     "spec": "size: 2097152; seed: 24680",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 34.2755201458931
+    },
+    {
+     "spec": "size: 4194304; seed: 35791",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 53.62624004483223
+    },
+    {
+     "spec": "size: 8388608; seed: 46802",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 96.18971443602017
+    },
+    {
+     "spec": "size: 16777216; seed: 57913",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 168.48228446074896
+    },
+    {
+     "spec": "size: 33554432; seed: 68024",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 311.8308654853276
+    },
+    {
+     "spec": "size: 67108864; seed: 79135",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 593.5680071512858
+    },
+    {
+     "spec": "size: 134217728; seed: 80246",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 1158.0479939778645
+    },
+    {
+     "spec": "size: 268435456; seed: 91357",
+     "check": null,
+     "crash": "CUDA out of memory (under the per-process memory cap)",
+     "mean_us": null
+    }
+   ],
+   "timing": {
+    "problem": "prefixsum",
+    "submission": "submissions/prefixsum.py",
+    "baseline": "official",
+    "rounds": 3,
+    "mem_cap_gb": 10.0,
+    "cases": [
+     {
+      "spec": "size: 262144; seed: 12345",
+      "official": [
+       {
+        "mean": 17248.960249125957,
+        "std": 295.0938956809334,
+        "best": 16704.000532627106,
+        "runs": 100.0
+       },
+       {
+        "mean": 18089.599944651127,
+        "std": 1485.4823999402568,
+        "best": 16127.999871969223,
+        "runs": 100.0
+       },
+       {
+        "mean": 17732.799854129553,
+        "std": 346.90520379750217,
+        "best": 17055.999487638474,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 21517.119891941547,
+        "std": 234.40628454308424,
+        "best": 20896.000787615776,
+        "runs": 100.0
+       },
+       {
+        "mean": 21503.360085189342,
+        "std": 264.6998030353728,
+        "best": 20959.999412298203,
+        "runs": 100.0
+       },
+       {
+        "mean": 20866.239964962006,
+        "std": 279.4976431559705,
+        "best": 20064.00004029274,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 0.8246525093696031,
+      "speedup_per_round": [
+       0.8016388966436873,
+       0.8412452692502937,
+       0.8498320676799445
+      ],
+      "median_mean_us": {
+       "official": 17.732799854129553,
+       "ours": 21.503360085189342
+      }
+     },
+     {
+      "spec": "size: 524288; seed: 67890",
+      "official": [
+       {
+        "mean": 19997.760020196438,
+        "std": 283.4296228463488,
+        "best": 19392.000511288643,
+        "runs": 100.0
+       },
+       {
+        "mean": 20112.000070512295,
+        "std": 345.2052297322426,
+        "best": 19295.99978029728,
+        "runs": 100.0
+       },
+       {
+        "mean": 19881.919864565134,
+        "std": 355.19406316559144,
+        "best": 19328.000023961067,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 23346.560113132,
+        "std": 294.873891566851,
+        "best": 22495.999932289124,
+        "runs": 100.0
+       },
+       {
+        "mean": 24408.639892935753,
+        "std": 296.64615783574436,
+        "best": 23744.000121951103,
+        "runs": 100.0
+       },
+       {
+        "mean": 23029.33360139529,
+        "std": 18.475349293421527,
+        "best": 23008.00010561943,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 0.8565613059607902,
+      "speedup_per_round": [
+       0.8565613059607902,
+       0.8239705349716363,
+       0.8633302295538651
+      ],
+      "median_mean_us": {
+       "official": 19.997760020196438,
+       "ours": 23.346560113132
+      }
+     },
+     {
+      "spec": "size: 1048576; seed: 13579",
+      "official": [
+       {
+        "mean": 23748.799953609705,
+        "std": 368.53359902899575,
+        "best": 22911.999374628067,
+        "runs": 100.0
+       },
+       {
+        "mean": 23778.879903256893,
+        "std": 432.5675344337897,
+        "best": 22975.999861955643,
+        "runs": 100.0
+       },
+       {
+        "mean": 24019.199945032597,
+        "std": 300.8405148791786,
+        "best": 23455.999791622162,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 26602.66620417436,
+        "std": 36.95069858684305,
+        "best": 26559.999212622643,
+        "runs": 3.0
+       },
+       {
+        "mean": 27295.3599691391,
+        "std": 360.4345616931301,
+        "best": 26272.00074493885,
+        "runs": 100.0
+       },
+       {
+        "mean": 27241.59996956587,
+        "std": 356.8735222019647,
+        "best": 26623.99969995022,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 0.8728885208586316,
+      "speedup_per_round": [
+       0.8927225478581227,
+       0.8711693097340341,
+       0.8817103243519722
+      ],
+      "median_mean_us": {
+       "official": 23.778879903256893,
+       "ours": 27.24159996956587
+      }
+     },
+     {
+      "spec": "size: 2097152; seed: 24680",
+      "official": [
+       {
+        "mean": 33065.919913351536,
+        "std": 697.6047625734313,
+        "best": 31775.999814271927,
+        "runs": 100.0
+       },
+       {
+        "mean": 33268.16000044346,
+        "std": 819.5829027343207,
+        "best": 31520.001590251923,
+        "runs": 100.0
+       },
+       {
+        "mean": 33143.67979764938,
+        "std": 788.1218671785356,
+        "best": 31743.99957060814,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 33579.20002192259,
+        "std": 444.69485340264293,
+        "best": 32703.999429941177,
+        "runs": 100.0
+       },
+       {
+        "mean": 33575.679920613766,
+        "std": 409.6769248647237,
+        "best": 32832.00040459633,
+        "runs": 100.0
+       },
+       {
+        "mean": 33808.960020542145,
+        "std": 507.7286843423493,
+        "best": 33023.99814128876,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 0.9870300595610119,
+      "speedup_per_round": [
+       0.9847143437533964,
+       0.9908409920246617,
+       0.9803223694994303
+      ],
+      "median_mean_us": {
+       "official": 33.14367979764938,
+       "ours": 33.57920002192259
+      }
+     },
+     {
+      "spec": "size: 4194304; seed: 35791",
+      "official": [
+       {
+        "mean": 51687.360033392906,
+        "std": 808.5440804342096,
+        "best": 49311.99923157692,
+        "runs": 100.0
+       },
+       {
+        "mean": 51617.28002130985,
+        "std": 802.6901405700675,
+        "best": 49984.000623226166,
+        "runs": 100.0
+       },
+       {
+        "mean": 51941.75999611616,
+        "std": 865.9834711935442,
+        "best": 49536.000937223434,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 53165.27671319373,
+        "std": 515.2885624391974,
+        "best": 52096.00180387497,
+        "runs": 94.0
+       },
+       {
+        "mean": 53108.95231862863,
+        "std": 482.6142717398411,
+        "best": 51936.00058555603,
+        "runs": 84.0
+       },
+       {
+        "mean": 53053.25724184513,
+        "std": 442.3575942878499,
+        "best": 52319.999784231186,
+        "runs": 70.0
+       }
+      ],
+      "errors": [],
+      "speedup": 0.9732325300505489,
+      "speedup_per_round": [
+       0.972201467364242,
+       0.9719129782796421,
+       0.9790494061342516
+      ],
+      "median_mean_us": {
+       "official": 51.687360033392906,
+       "ours": 53.10895231862863
+      }
+     },
+     {
+      "spec": "size: 8388608; seed: 46802",
+      "official": [
+       {
+        "mean": 115173.93811769092,
+        "std": 1125.79731517841,
+        "best": 112928.00307273865,
+        "runs": 97.0
+       },
+       {
+        "mean": 114623.99987755595,
+        "std": 979.2836757062248,
+        "best": 112255.9979557991,
+        "runs": 74.0
+       },
+       {
+        "mean": 114560.47799160231,
+        "std": 931.8450676286058,
+        "best": 112992.00356006622,
+        "runs": 67.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 96199.11097817951,
+        "std": 284.3214958834415,
+        "best": 95679.99839782715,
+        "runs": 9.0
+       },
+       {
+        "mean": 96229.33425837093,
+        "std": 400.1698879504229,
+        "best": 95647.99815416336,
+        "runs": 18.0
+       },
+       {
+        "mean": 95993.60153079033,
+        "std": 288.11886751825756,
+        "best": 95360.00341176987,
+        "runs": 10.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.191528681627377,
+      "speedup_per_round": [
+       1.1972453481801448,
+       1.1911544516123977,
+       1.193417854572907
+      ],
+      "median_mean_us": {
+       "official": 114.62399987755595,
+       "ours": 96.1991109781795
+      }
+     },
+     {
+      "spec": "size: 16777216; seed: 57913",
+      "official": [
+       {
+        "mean": 214755.76346411425,
+        "std": 1240.3502634256915,
+        "best": 212863.9966249466,
+        "runs": 34.0
+       },
+       {
+        "mean": 214240.00130759345,
+        "std": 591.9991715619399,
+        "best": 213088.0057811737,
+        "runs": 9.0
+       },
+       {
+        "mean": 215767.9982483387,
+        "std": 430.41482119676454,
+        "best": 215455.99400997162,
+        "runs": 4.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 280679.0414452553,
+        "std": 1128949.680243799,
+        "best": 166656.0024023056,
+        "runs": 100.0
+       },
+       {
+        "mean": 167456.0010433197,
+        "std": 245.1032059081478,
+        "best": 167135.99860668182,
+        "runs": 4.0
+       },
+       {
+        "mean": 167807.99627304077,
+        "std": 256.00194931030273,
+        "best": 167551.99432373047,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.279770739379336,
+      "speedup_per_round": [
+       0.7651293176658545,
+       1.2793808521210956,
+       1.2858028403918376
+      ],
+      "median_mean_us": {
+       "official": 214.75576346411424,
+       "ours": 167.80799627304077
+      }
+     },
+     {
+      "spec": "size: 33554432; seed: 68024",
+      "official": [
+       {
+        "mean": 419274.6678988139,
+        "std": 624.071468796494,
+        "best": 418559.9982738495,
+        "runs": 3.0
+       },
+       {
+        "mean": 417472.0048904419,
+        "std": 415.996863310764,
+        "best": 416992.0086860657,
+        "runs": 3.0
+       },
+       {
+        "mean": 419232.00090726215,
+        "std": 523.868386882022,
+        "best": 418655.99155426025,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 311389.0967585824,
+        "std": 1007.8140616745193,
+        "best": 309920.0129508972,
+        "runs": 11.0
+       },
+       {
+        "mean": 311039.999127388,
+        "std": 778.0326059926335,
+        "best": 310079.99181747437,
+        "runs": 8.0
+       },
+       {
+        "mean": 311232.0005893707,
+        "std": 597.5259350269744,
+        "best": 310559.9880218506,
+        "runs": 4.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.3470080201051788,
+      "speedup_per_round": [
+       1.3464654744282019,
+       1.3421810894471617,
+       1.3470080201051788
+      ],
+      "median_mean_us": {
+       "official": 419.23200090726215,
+       "ours": 311.2320005893707
+      }
+     },
+     {
+      "spec": "size: 67108864; seed: 79135",
+      "official": [
+       {
+        "mean": 824365.439414978,
+        "std": 9581.610649491904,
+        "best": 816672.0271110535,
+        "runs": 100.0
+       },
+       {
+        "mean": 821565.0916099548,
+        "std": 2660.4913130829477,
+        "best": 817983.9849472046,
+        "runs": 11.0
+       },
+       {
+        "mean": 822770.5296717192,
+        "std": 3556.270708718702,
+        "best": 819392.0254707336,
+        "runs": 19.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 593075.2038955688,
+        "std": 1219.0575201551183,
+        "best": 592000.0076293945,
+        "runs": 5.0
+       },
+       {
+        "mean": 592991.9878641764,
+        "std": 471.3793691559218,
+        "best": 592480.0038337708,
+        "runs": 3.0
+       },
+       {
+        "mean": 592501.3224283854,
+        "std": 729.9317512341993,
+        "best": 592064.0230178833,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.3874901288888462,
+      "speedup_per_round": [
+       1.3899846663630464,
+       1.3854573222296769,
+       1.3886391448032018
+      ],
+      "median_mean_us": {
+       "official": 822.7705296717191,
+       "ours": 592.9919878641764
+      }
+     },
+     {
+      "spec": "size: 134217728; seed: 80246",
+      "official": [
+       {
+        "mean": 1638112.0284398396,
+        "std": 2178.8080891166537,
+        "best": 1636000.0371932983,
+        "runs": 3.0
+       },
+       {
+        "mean": 1635498.6429214478,
+        "std": 2817.853111407955,
+        "best": 1633152.0080566406,
+        "runs": 3.0
+       },
+       {
+        "mean": 1636437.3366038005,
+        "std": 1052.281556601544,
+        "best": 1635648.0121612549,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 1157984.0183258057,
+        "std": 770.0041947474048,
+        "best": 1157248.0201721191,
+        "runs": 3.0
+       },
+       {
+        "mean": 1157578.667004903,
+        "std": 877.690983726783,
+        "best": 1156576.0374069214,
+        "runs": 3.0
+       },
+       {
+        "mean": 1157823.9997227986,
+        "std": 731.844191614171,
+        "best": 1156991.958618164,
+        "runs": 3.0
+       }
+      ],
+      "errors": [],
+      "speedup": 1.4133731352913652,
+      "speedup_per_round": [
+       1.414624038428609,
+       1.4128617687410443,
+       1.4133731352913652
+      ],
+      "median_mean_us": {
+       "official": 1636.4373366038005,
+       "ours": 1157.8239997227986
+      }
+     },
+     {
+      "spec": "size: 268435456; seed: 91357",
+      "official": [],
+      "ours": [],
+      "errors": [
+       {
+        "who": "official",
+        "round": 0,
+        "error": "CUDA out of memory (under the per-process memory cap)"
+       },
+       {
+        "who": "ours",
+        "round": 0,
+        "error": "CUDA out of memory (under the per-process memory cap)"
+       }
+      ]
+     }
+    ],
+    "geomean_speedup": 1.0908445866137466,
+    "cases_timed": 10,
+    "cases_total": 11
+   }
+  },
+  "sort": {
+   "official_submission": {
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 7.1,
+     "count": 13,
+     "passed": 13,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 43542.04816818237,
+    "ranked_case": "size: 100000000; seed: 6252",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 19.1,
+     "cases": [
+      {
+       "spec": "size: 100000000; seed: 6252",
+       "runs": 100.0,
+       "mean": 43542048.16818237,
+       "std": 2942745.3282836815,
+       "err": 294274.53282836813,
+       "best": 31457632.064819336,
+       "worst": 49893310.546875,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 10.0
+   },
+   "our_submission": null,
+   "leaderboard_mode_every_case": null,
+   "timing": null
+  },
+  "vectorsum": {
+   "official_submission": {
+    "test_pass": false,
+    "test": {
+     "exit": 112,
+     "check": "fail",
+     "seconds": 11.1,
+     "count": 5,
+     "passed": 1,
+     "errors": {
+      "test.0.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 1 ERROR AT (): -17677.708984375 -17676.599609375",
+      "test.1.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 1 ERROR AT (): -88049.8046875 -88040.0078125",
+      "test.2.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 1 ERROR AT (): 9155.140625 9164.6728515625",
+      "test.3.error": "mismatch found! custom implementation doesn't match reference: Number of mismatched elements: 1 ERROR AT (): -80581.265625 -80584.3671875"
+     }
+    },
+    "ranked_leaderboard_pass": null,
+    "ranked_mean_us": null,
+    "ranked_case": "size: 52428800; seed: 12345",
+    "leaderboard": null,
+    "mem_cap_gb": 4
+   },
+   "our_submission": {
+    "file": "submissions/vectorsum.py",
+    "test_pass": true,
+    "test": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 5.0,
+     "count": 5,
+     "passed": 5,
+     "errors": {}
+    },
+    "ranked_leaderboard_pass": true,
+    "ranked_mean_us": 177.72799730300903,
+    "ranked_case": "size: 52428800; seed: 12345",
+    "leaderboard": {
+     "exit": 0,
+     "check": "pass",
+     "seconds": 5.1,
+     "cases": [
+      {
+       "spec": "size: 52428800; seed: 12345",
+       "runs": 4.0,
+       "mean": 177727.99730300903,
+       "std": 334.60280682709384,
+       "err": 167.30140341354692,
+       "best": 177407.99486637115,
+       "worst": 178047.9997396469,
+       "status": "pass"
+      }
+     ]
+    },
+    "mem_cap_gb": 5.0
+   },
+   "leaderboard_mode_every_case": [
+    {
+     "spec": "size: 1638400; seed: 93246",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 17.094719894230366
+    },
+    {
+     "spec": "size: 3276800; seed: 6256",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 23.865279834717512
+    },
+    {
+     "spec": "size: 6553600; seed: 8841",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 37.79679995030165
+    },
+    {
+     "spec": "size: 13107200; seed: 6252",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 63.90810222961964
+    },
+    {
+     "spec": "size: 26214400; seed: 82135",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 102.2061881310535
+    },
+    {
+     "spec": "size: 52428800; seed: 12345",
+     "check": "pass",
+     "crash": null,
+     "mean_us": 177.6139120692792
+    }
+   ],
+   "timing": {
+    "problem": "vectorsum",
+    "submission": "submissions/vectorsum.py",
+    "baseline": "submissions/baselines/vectorsum.py",
+    "rounds": 3,
+    "mem_cap_gb": 5.0,
+    "cases": [
+     {
+      "spec": "size: 1638400; seed: 93246",
+      "official": [
+       {
+        "mean": 38540.159948170185,
+        "std": 748.807683589335,
+        "best": 37151.999771595,
+        "runs": 100.0
+       },
+       {
+        "mean": 38556.48007243872,
+        "std": 720.2371274958199,
+        "best": 37023.99879693985,
+        "runs": 100.0
+       },
+       {
+        "mean": 38575.03995299339,
+        "std": 672.0763468090495,
+        "best": 37087.999284267426,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 16850.879956036806,
+        "std": 463.92688689489256,
+        "best": 16031.99914097786,
+        "runs": 100.0
+       },
+       {
+        "mean": 16759.039973840117,
+        "std": 518.3061089662511,
+        "best": 15584.000386297703,
+        "runs": 100.0
+       },
+       {
+        "mean": 19908.160120248795,
+        "std": 29935.761527422237,
+        "best": 16127.999871969223,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 2.2880989107412106,
+      "speedup_per_round": [
+       2.2871304079501926,
+       2.300637753273644,
+       1.9376496732994588
+      ],
+      "median_mean_us": {
+       "official": 38.55648007243872,
+       "ours": 16.850879956036806
+      }
+     },
+     {
+      "spec": "size: 3276800; seed: 6256",
+      "official": [
+       {
+        "mean": 64434.88009274006,
+        "std": 698.1003691799625,
+        "best": 62591.999769210815,
+        "runs": 100.0
+       },
+       {
+        "mean": 64466.87988936901,
+        "std": 750.8125986537567,
+        "best": 62559.99952554703,
+        "runs": 100.0
+       },
+       {
+        "mean": 64591.99972450733,
+        "std": 758.1110183489153,
+        "best": 62720.00074386597,
+        "runs": 100.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 23752.960078418255,
+        "std": 1749.5230209900255,
+        "best": 22560.0004196167,
+        "runs": 100.0
+       },
+       {
+        "mean": 23679.35998365283,
+        "std": 923.928197254688,
+        "best": 22431.999444961548,
+        "runs": 100.0
+       },
+       {
+        "mean": 23655.680064111948,
+        "std": 534.7495791632656,
+        "best": 22624.000906944275,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 2.7224924970047355,
+      "speedup_per_round": [
+       2.7127094846290363,
+       2.7224924970047355,
+       2.730506988150381
+      ],
+      "median_mean_us": {
+       "official": 64.46687988936901,
+       "ours": 23.67935998365283
+      }
+     },
+     {
+      "spec": "size: 6553600; seed: 8841",
+      "official": [
+       {
+        "mean": 131132.30753403442,
+        "std": 668.6268416318982,
+        "best": 129344.00141239166,
+        "runs": 26.0
+       },
+       {
+        "mean": 131274.66042836508,
+        "std": 184.75349293421527,
+        "best": 131167.99294948578,
+        "runs": 3.0
+       },
+       {
+        "mean": 131434.66413021088,
+        "std": 157.85093627968206,
+        "best": 131328.00161838531,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 37271.039970219135,
+        "std": 476.11787656977884,
+        "best": 36384.00137424469,
+        "runs": 100.0
+       },
+       {
+        "mean": 37301.75990611315,
+        "std": 454.4614883971752,
+        "best": 36511.99862360954,
+        "runs": 100.0
+       },
+       {
+        "mean": 37326.08005404472,
+        "std": 565.0005470957938,
+        "best": 36288.00064325333,
+        "runs": 100.0
+       }
+      ],
+      "errors": [],
+      "speedup": 3.519261846057063,
+      "speedup_per_round": [
+       3.5183431328670656,
+       3.519261846057063,
+       3.5212554851703044
+      ],
+      "median_mean_us": {
+       "official": 131.27466042836508,
+       "ours": 37.30175990611315
+      }
+     },
+     {
+      "spec": "size: 13107200; seed: 6252",
+      "official": [
+       {
+        "mean": 227040.00174999237,
+        "std": 441.08589197490346,
+        "best": 226528.00381183624,
+        "runs": 5.0
+       },
+       {
+        "mean": 227327.99819537572,
+        "std": 523.8598913117534,
+        "best": 226656.0047864914,
+        "runs": 7.0
+       },
+       {
+        "mean": 226858.67051283518,
+        "std": 244.4026463934971,
+        "best": 226592.00429916382,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 63476.148026960866,
+        "std": 567.4349870490587,
+        "best": 62399.99830722809,
+        "runs": 81.0
+       },
+       {
+        "mean": 63610.560074448586,
+        "std": 653.5303752257156,
+        "best": 62591.999769210815,
+        "runs": 100.0
+       },
+       {
+        "mean": 63489.23116158217,
+        "std": 556.6133631476703,
+        "best": 62559.99952554703,
+        "runs": 78.0
+       }
+      ],
+      "errors": [],
+      "speedup": 3.5760395518441253,
+      "speedup_per_round": [
+       3.5767766130603795,
+       3.5737462133538105,
+       3.573183457450799
+      ],
+      "median_mean_us": {
+       "official": 227.04000174999237,
+       "ours": 63.48923116158217
+      }
+     },
+     {
+      "spec": "size: 26214400; seed: 82135",
+      "official": [
+       {
+        "mean": 415149.7100080763,
+        "std": 962.4624895325743,
+        "best": 414368.00360679626,
+        "runs": 7.0
+       },
+       {
+        "mean": 415455.99699020386,
+        "std": 789.4820664995692,
+        "best": 414847.9998111725,
+        "runs": 4.0
+       },
+       {
+        "mean": 416021.33711179096,
+        "std": 590.3290286097724,
+        "best": 415520.0123786926,
+        "runs": 3.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 102282.83038506142,
+        "std": 819.1169380648347,
+        "best": 100864.0006184578,
+        "runs": 65.0
+       },
+       {
+        "mean": 102125.4400908947,
+        "std": 716.6244634474266,
+        "best": 101120.0025677681,
+        "runs": 50.0
+       },
+       {
+        "mean": 102154.15805578232,
+        "std": 806.2484396720541,
+        "best": 100928.00110578537,
+        "runs": 63.0
+       }
+      ],
+      "errors": [],
+      "speedup": 4.06695140851085,
+      "speedup_per_round": [
+       4.05884065238685,
+       4.068095046840783,
+       4.072485594611022
+      ],
+      "median_mean_us": {
+       "official": 415.45599699020386,
+       "ours": 102.15415805578232
+      }
+     },
+     {
+      "spec": "size: 52428800; seed: 12345",
+      "official": [
+       {
+        "mean": 791487.9984325833,
+        "std": 2135.734829864197,
+        "best": 788864.016532898,
+        "runs": 9.0
+       },
+       {
+        "mean": 790954.6693166097,
+        "std": 97.75260478001789,
+        "best": 790848.0167388916,
+        "runs": 3.0
+       },
+       {
+        "mean": 791232.0017814636,
+        "std": 1556.6929975696873,
+        "best": 788543.9991950989,
+        "runs": 5.0
+       }
+      ],
+      "ours": [
+       {
+        "mean": 177856.00076119104,
+        "std": 738.8977310241174,
+        "best": 176576.00343227386,
+        "runs": 18.0
+       },
+       {
+        "mean": 177180.7998418808,
+        "std": 541.6807916524734,
+        "best": 176640.00391960144,
+        "runs": 10.0
+       },
+       {
+        "mean": 177604.9228814932,
+        "std": 629.3567507954903,
+        "best": 176607.99622535706,
+        "runs": 13.0
+       }
+      ],
+      "errors": [],
+      "speedup": 4.455011657021538,
+      "speedup_per_round": [
+       4.450161900892632,
+       4.4641105019419225,
+       4.455011657021538
+      ],
+      "median_mean_us": {
+       "official": 791.2320017814636,
+       "ours": 177.6049228814932
+      }
+     }
+    ],
+    "geomean_speedup": 3.352757953902274,
+    "cases_timed": 6,
+    "cases_total": 6
+   }
+  }
+ },
+ "extra_attempts": {
+  "matmul_triton": {
+   "file": "submissions/matmul_triton.py",
+   "test_pass": true,
+   "ranked_leaderboard_pass": true,
+   "ranked_mean_us": 688.5119875272115,
+   "ranked_case": "m: 4096; n: 5120; k: 4096; seed: 123456",
+   "mem_cap_gb": 4,
+   "note": "our own tiled Triton matmul; checked but not timed side by side"
+  },
+  "vectoradd_official_without_cap": {
+   "why": "the official vectoradd example was 5-7x slower than ours on the largest case; rerun with no memory cap to see whether the cap caused it",
+   "test_pass": true,
+   "ranked_leaderboard_pass": true,
+   "ranked_mean_us": 5788.625931739807,
+   "benchmark_mean_us": 5630.884165763855
+  }
+ }
+}

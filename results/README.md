@@ -18,3 +18,14 @@ Save one Markdown report per run with its date, commit, configuration, seed, dat
 ## Which GPU
 
 Scripts run on exactly one GPU: an A100 MIG slice or a full A100 40 GB ([scripts/gpu.py](../scripts/gpu.py)). New result files record `gpu` (name and memory). A slice and a full card run at different speeds, so the summary scripts refuse to compare results from different GPUs. Older files only record the name, which already tells them apart (a slice name ends in `MIG 3g.20gb`).
+
+## Official checker (PMPP v3)
+
+[official_harness.json](official_harness.json) holds a local run of the official GPU MODE `eval.py` for the 8 PMPP v3 problems ([reference-kernels](https://github.com/gpu-mode/reference-kernels) at commit `568be80b99759805278a20121596e3d4fb6fd48b`), split into three parts:
+- **Checks:** test, ranked benchmark and leaderboard runs, for the official example and for our submission.
+- **Every case:** leaderboard mode on every benchmark case, for our submission.
+- **Timing:** baseline and ours timed side by side, per case.
+
+In `timing.cases`, the key `official` holds the **baseline** named in `timing.baseline`. That is our own plain-PyTorch baseline for conv2d and vectorsum, whose official examples fail the checker. Times are in µs (`median_mean_us`) or ns (per-round `mean`).
+
+**Local, shared A100 40 GB, not a leaderboard number.** Chart: [official_harness.png](../docs/figures/official_harness.png).
