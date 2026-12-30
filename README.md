@@ -2,6 +2,8 @@
 
 **Interview prep:** [60-second pitch, questions, bugs to find and CV bullets](docs/interview.md)
 
+**Official checker, run locally:** our own submissions pass the official GPU MODE `eval.py` (test mode, and leaderboard mode on every case that fit in memory) for 7 of 8 PMPP v3 problems ([findings](docs/findings.md#the-official-gpu-mode-checker-run-locally-pmpp-v3-to-try-idea-1), [results](results/official_harness.json)). Checker: [gpu-mode/reference-kernels @ 568be80b](https://github.com/gpu-mode/reference-kernels/tree/568be80b99759805278a20121596e3d4fb6fd48b/problems/pmpp_v3). We only run it; its licence forbids using it to train AI models, so none of its files are in this repo. Times are local, on a shared GPU, not leaderboard numbers. Nothing has been submitted.
+
 [Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
 
 **Question.** Which GPU speed-ups still hold when you check the answer is correct and time it fairly?
@@ -58,9 +60,9 @@ Intervals resample the 51 rounds within one process, so they show timing noise o
 
 ## Open work
 
-- **Question for the owner:** the official problems and checker live in `gpu-mode/reference-kernels`, whose licence adds a "Researcher Reciprocity" restriction for using the material to train or evaluate AI systems. Writing kernels and timing them locally is probably fine, but an AI assistant helps write this repo. Do you agree to use it, before the official-checker step starts?
 - Replicate the two slowdowns on another GPU profile and library version before adding a shape-specific rule.
-- Pick an upstream problem and pass the official checker before any kernel tuning ([run plan](docs/PLAN.md)).
+- The ranked (largest) cases of grayscale and prefixsum need more than 10 GB of GPU memory per process. Run them when the GPU is free.
+- Write a sort submission (the 8th PMPP v3 problem).
 
 ## Try it
 

@@ -86,12 +86,16 @@ So far we timed two PyTorch calls on an A100 MIG slice. We have not run any comp
 | Idea | Result | Evidence |
 |---|---|---|
 | Pass the bias into the linear call instead of adding it afterwards (a PyTorch-level version of idea 2, fusion) | Faster on 46 of 48 shapes in all 5 processes, geometric mean 1.476×; all 240 FP32 checks passed. Local timing on an A100 MIG slice, not an official checker | [dispatch.md](../results/dispatch.md) |
+| Pass the official harness (idea 1), PMPP v3 | Our submissions pass test mode and leaderboard mode on every case that fit for 7 of 8 problems (no sort submission). Local speed-up geo-means on a shared A100: vectoradd 1.95×, matmul 1.22× (cuBLAS writing straight into C), vectorsum 3.35×, conv2d 2.15×, prefixsum 1.09×. Not leaderboard numbers; nothing submitted | [official_harness.json](../results/official_harness.json), [findings](findings.md) |
 
 ## Tried: did not work (and why)
 
 | Idea | Result | Why |
 |---|---|---|
 | One universal rule: "fewer kernel launches is faster" (a step towards idea 3, dispatch policy) | Rejected. The bias call launched fewer kernels at 46 shapes but lost at 2 of them in every pass (0.846× and 0.973×) | The backend picks different kernels by shape; launch count does not predict time ([launches.json](../results/launches.json), [neighbors.md](../results/neighbors.md)) |
+| Our own tiled Triton matmul (idea 1, matmul) | Passed the checker, but the ranked case took 688.5 µs against 608.7 µs for cuBLAS writing into C (two runs hours apart on the shared GPU, not side by side) | cuBLAS is better tuned; our simple kernel has no autotuning ([official_harness.json](../results/official_harness.json)) |
+| Trust the official examples as a correct start (idea 1) | The conv2d and vectorsum examples fail test mode on an A100 | conv2d: cuDNN uses TF32 by default; vectorsum: float32 atomic sums drift past rtol 1e-5 |
+| Our 3-step Triton scan for prefixsum | Slower than torch.cumsum up to 4M values (0.83×–0.99×), faster from 8M (1.19×–1.41×) | It reads the input twice. Why it wins on large inputs is untested (maybe the extra copy in the official example) |
 
 ## Bias epilogue dispatch
 

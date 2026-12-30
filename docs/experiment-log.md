@@ -21,3 +21,51 @@ Used five fresh processes on one A100 MIG 3g.20gb. Shapes were shuffled within e
 ## Adjacent sizes
 
 Ran [the diagnostic panel](dispatch.md) after the profiler in a fresh process. The 96 paired tests passed their FP32 checks. Inspect the [full grid](../results/neighbors.md) and [rounds](../results/neighbors.json). Both original slowdowns recurred in three rounds. The other shapes illustrate how unevenly the dispatch decision changes as dimensions move by one.
+
+## Official harness (To-try idea 1): paused, 30 Dec 2026, 01:09
+
+**State.** Work stopped on request to save usage. No results file has been written yet, so this note gives no numbers.
+- Written: `scripts/run_official.py`. It builds a scratch folder outside the repo from task.yml and runs `eval.py` in test, benchmark and leaderboard modes, the way KernelBot does. It uses a 4 GB per-process memory cap and alternates the two submissions when timing.
+- Also written: `scripts/official_harness.py` (builds `results/official_harness.json` from the raw runs) and `scripts/plot_official_harness.py`. The plot script has not been run yet.
+- Written: our submissions `submissions/{vectoradd,grayscale,matmul,matmul_triton,conv2d,histogram,vectorsum,prefixsum}.py` and `submissions/baselines/{vectorsum,conv2d}.py`, plus `tests/test_run_official.py`.
+- Raw outputs are outside the repo. Checks finished for the official examples (all 8) and for ours (all except prefixsum, which is not yet run). Timing comparisons finished for vectoradd and grayscale. The matmul comparison stopped after 3 of 8 cases.
+- Seen so far, not yet in a results file:
+  - The official conv2d and vectorsum examples fail test mode on this A100.
+  - Our submissions pass test mode where they were run.
+  - The largest (ranked) cases of vectoradd, grayscale, prefixsum and sort do not fit under the 4 GB cap.
+
+**Next step.**
+1. Rerun the matmul comparison, then histogram, then vectorsum and conv2d against our baselines.
+2. Check prefixsum, then run leaderboard mode on every case for our submissions.
+3. Run `official_harness.py` and the plot script.
+4. Write findings and the ideas-log outcome.
+
+## Official harness (To-try idea 1): resumed 30 Dec 2026, 04:14 to 05:25, done
+
+**What ran.** `scripts/run_official.py` with torch 2.8.0+cu128 and triton 3.4.0, on a full A100 40 GB that other jobs were also using. reference-kernels was at commit `568be80b`. There were two sessions: 00:41–01:09 and 04:14–05:25, about 100 minutes in all.
+
+Commands (`REFERENCE_KERNELS` points at the clone; the raw JSON goes to a folder outside the repo):
+
+```bash
+python scripts/run_official.py check <problem> official --mem-cap-gb 4              # official example
+python scripts/run_official.py check <problem> submissions/<p>.py --all-cases --mem-cap-gb 5   # ours; 10 for vectoradd, grayscale, prefixsum
+python scripts/run_official.py compare <problem> submissions/<p>.py --mem-cap-gb 5   # 10 for vectoradd, grayscale, prefixsum
+python scripts/run_official.py compare vectorsum submissions/vectorsum.py --against submissions/baselines/vectorsum.py --mem-cap-gb 5
+python scripts/official_harness.py <raw folder> && python scripts/plot_official_harness.py
+```
+
+**Memory caps.**
+- Each eval.py process was capped at 4–10 GB, as the shared node allowed. The cap is stored per run as `mem_cap_gb`.
+- The cap was 5 GB while the Parameter Golf run was training. After it ended, the cap was raised to 10 GB for the largest cases.
+- Cases over the cap crash with an out-of-memory error. They are recorded as "not run", never as a fail.
+
+**Timing method.** Each timing is one `eval.py benchmark` process on one case, so it uses the official timer. The baseline and ours alternate (AB, BA, AB) for 3 rounds. The speed-up is the median baseline mean divided by the median of our means.
+
+**Failures and surprises.**
+- matmul needs `CUBLAS_WORKSPACE_CONFIG` (our assumption about the servers).
+- The official conv2d and vectorsum examples fail test mode.
+- The ranked cases of grayscale and prefixsum do not fit in 10 GB.
+- The first matmul comparison was stopped by the pause and rerun in full.
+- The official vectoradd example was rerun without a cap to rule the cap out.
+
+No sort submission was written. Results: [official_harness.json](../results/official_harness.json). Findings: [findings.md](findings.md).
