@@ -61,8 +61,8 @@ Intervals resample the 51 rounds within one process, so they show timing noise o
 ## Open work
 
 - Replicate the two slowdowns on another GPU profile and library version before adding a shape-specific rule.
-- The ranked (largest) cases of grayscale and prefixsum need more than 10 GB of GPU memory per process. Run them when the GPU is free.
-- Write a sort submission (the 8th PMPP v3 problem).
+- **Next session (owner approved):** run the ranked (largest) cases of grayscale and prefixsum on a free GPU with more than 10 GB per process.
+- **Next session (owner approved):** write a sort submission (the 8th PMPP v3 problem) and check it with the official runner.
 
 ## Try it
 
